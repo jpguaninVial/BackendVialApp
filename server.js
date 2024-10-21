@@ -5,6 +5,12 @@ const server=http.createServer(app);
 const logger= require('morgan');
 const cors=require('cors');
 
+/*
+RUTAS IMPORTANTES
+*/
+const usuarioRoutes = require('./routes/usuarioRoutes')
+
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({
@@ -16,6 +22,13 @@ app.disable('x-powered-by');
 
 const port=process.env.PORT || 3000;
 app.set('port',port);
+
+/* 
+LLamadas de RUTAS
+*/
+
+usuarioRoutes(app);
+
 server.listen(3000,'192.168.80.25' || 'localhost',function(){
 
     console.log('Servidor de asistencia vial ', port,' Iniciada...');
