@@ -1,0 +1,23 @@
+{
+  "name": "nodeproyects",
+  "version": "1.0.0",
+  "description": "Backend de asistencia vial",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "flutter",
+    "asistencia",
+    "nodejs"
+  ],
+  "author": "Ricardo Pinto",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "http": "^0.0.1-security",
+    "morgan": "^1.10.0",
+    "mysql": "^2.18.1"
+  }
+}
