@@ -2,8 +2,10 @@ const express = require('express');
 const app= express();
 const http=require('http');
 const server=http.createServer(app);
-const logger= require('morgan');
+const logger = require('morgan');
 const cors=require('cors');
+const passport=require('passport');
+
 
 /*
 RUTAS IMPORTANTES
@@ -18,9 +20,14 @@ app.use(express.urlencoded({
 }));
 
 app.use(cors());
+app.use(passport.initialize());
+app.use(passport.session());
+
+require('./config/passport')(passport);
+
 app.disable('x-powered-by');
 
-const port=process.env.PORT || 3000;
+const port=process.env.PORT || 3000;    
 app.set('port',port);
 
 /* 
