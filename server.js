@@ -29,6 +29,8 @@ LLamadas de RUTAS
 
 usuarioRoutes(app);
 
+
+
 server.listen(3000,'192.168.80.25' || 'localhost',function(){
 
     console.log('Servidor de asistencia vial ', port,' Iniciada...');

@@ -4,4 +4,6 @@ module.exports=(app) =>{
 
 
     app.post('/api/usuarios/create',userController.register)
+
+    
 }

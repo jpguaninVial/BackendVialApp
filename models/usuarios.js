@@ -1,33 +1,38 @@
 const db=require('../config/config');
+const bcrypt=require('bcryptjs');
 
 const Usuarios={};
 
-Usuarios.create=(usuarios,result) =>{
+Usuarios.create= async (usuarios,result) =>{
+
+    const hash = await bcrypt.hash(usuarios.Password, 10);
 
     const sql=`
         INSERT INTO
-            Usuarios(
+            usuarios(
                 Usuario,
                 Nombre,
                 Apellido,
-                Contraseña,
+                telefono,
+                Password,
                 imagen,
                 IdRol,
                 Fecha_Creacion,
                 Fecha_Actualizado
 
             )
-        VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     db.query(
         sql,
         [
-            usuarios.Usuarios,
+            usuarios.Usuario,
             usuarios.Nombre,
             usuarios.Apellido,
-            usuarios.Contraseña,
-            usuario.Imagen,
+            usuarios.Telefono,
+            hash,
+            usuarios.Imagen,
             1,
             new Date(),
             new Date()
