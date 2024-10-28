@@ -5,6 +5,7 @@ const server=http.createServer(app);
 const logger = require('morgan');
 const cors=require('cors');
 const passport=require('passport');
+const multer = require('multer');
 
 
 /*
@@ -30,11 +31,16 @@ app.disable('x-powered-by');
 const port=process.env.PORT || 3000;    
 app.set('port',port);
 
+const upload = multer({
+    storage: multer.memoryStorage() 
+    
+});
+
 /* 
 LLamadas de RUTAS
 */
 
-usuarioRoutes(app);
+usuarioRoutes(app,upload);
 
 
 

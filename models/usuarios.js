@@ -52,12 +52,11 @@ Usuarios.create= async (usuarios,result) =>{
                 telefono,
                 Password,
                 imagen,
-                IdRol,
                 Fecha_Creacion,
                 Fecha_Actualizado
 
             )
-        VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES(?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     db.query(
@@ -69,7 +68,6 @@ Usuarios.create= async (usuarios,result) =>{
             usuarios.Telefono,
             hash,
             usuarios.Imagen,
-            1,
             new Date(),
             new Date()
         ], 
@@ -79,8 +77,8 @@ Usuarios.create= async (usuarios,result) =>{
                 result(err,null);
             }
             else{
-                console.log('Id del nuevo usuario: ',res.insertarId);
-                result(null,res.insertarId);
+                console.log('Id del nuevo usuario: ',res.insertId);
+                result(null,res.insertId);
             }
         }
     )
@@ -92,16 +90,29 @@ Usuarios.findByUsuario = (usuarios, result) => {
     const sql=`
     
         SELECT
-            Id,
-            Usuario,
-            Nombre,
-            Apellido,
-            Password,
-            Imagen
+			u.Id,
+            u.Usuario,
+            u.Nombre,
+            u.Apellido,
+            u.Password,
+            u.Imagen,
+            JSON_ARRAYAGG(
+				json_object(
+					'Id', CONVERT(r.Id,char),
+                    'Nombre', r.Nombre,
+                    'Ruta', r.Ruta
+                )
+            ) as Roles
         FROM
-            usuarios
+            usuarios as u
+		INNER JOIN
+			rolusuario as ro ON ro.IdUsuario = u.Id 
+        INNER JOIN
+			roles as r ON ro.IdRol = r.Id
         WHERE
             Usuario=?
+		group by
+			u.Id
     `;
     db.query(
         sql,

@@ -6,6 +6,12 @@ CREATE TABLE Roles (
     Descripción TEXT
 );
 
+CREATE TABLE Paje (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    Nombre VARCHAR(50) NOT NULL,
+    Descripción TEXT
+);
+
 
 CREATE TABLE Usuarios (
     Id INT PRIMARY KEY AUTO_INCREMENT,
@@ -15,11 +21,36 @@ CREATE TABLE Usuarios (
     Telefono VARCHAR(50) NOT NULL,
     Password VARCHAR(100) NOT NULL,
     Imagen  VARCHAR(255),
-    IdRol INT,
+    IdPeaje INT,
     Fecha_Creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     Fecha_Actualizado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (IdRol) REFERENCES Roles(Id)
 );
+
+CREATE TABLE UsuarioPeaje (
+    Id INT PRIMARY KEY AUTO_INCREMENT, 
+    IdUsuario INT,                   
+    IdPeaje INT,                  
+    FechaAsignacion DATETIME DEFAULT CURRENT_TIMESTAMP, 
+    CONSTRAINT FK_UsuarioPeaje_Usuarios FOREIGN KEY (IdUsuario) REFERENCES Usuarios(Id),
+    CONSTRAINT FK_UsuarioPeaje_Peaje FOREIGN KEY (IdPeaje) REFERENCES Peaje(Id)
+);
+
+ALTER TABLE UsuarioPeaje
+ADD CONSTRAINT UQ_UsuarioPeaje UNIQUE (IdUsuario, IdPeaje); 
+
+CREATE TABLE RolUsuario (
+    Id INT PRIMARY KEY AUTO_INCREMENT, 
+    IdUsuario INT,               
+    IdRol INT,                        
+    FechaAsignacion DATETIME DEFAULT CURRENT_TIMESTAMP, 
+    CONSTRAINT FK_RolUsuario_Usuarios FOREIGN KEY (IdUsuario) REFERENCES Usuarios(Id),
+    CONSTRAINT FK_RolUsuario_Roles FOREIGN KEY (IdRol) REFERENCES Roles(Id)
+);
+
+ALTER TABLE RolUsuario
+ADD CONSTRAINT UQ_RolUsuario UNIQUE (IdUsuario, IdRol);  
+
 
 CREATE TABLE Vehiculos (
     Id INT PRIMARY KEY AUTO_INCREMENT,
