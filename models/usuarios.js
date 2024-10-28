@@ -95,6 +95,7 @@ Usuarios.findByUsuario = (usuarios, result) => {
             u.Nombre,
             u.Apellido,
             u.Password,
+            u.Telefono,
             u.Imagen,
             JSON_ARRAYAGG(
 				json_object(
@@ -131,6 +132,84 @@ Usuarios.findByUsuario = (usuarios, result) => {
         }
     )
 
+}
+
+Usuarios.update = (usuario,result)=> {
+
+    const sql=`
+    
+    UPDATE
+        usuarios
+    SET
+        Nombre =?,
+        Apellido= ?,
+        Telefono=?,
+        Imagen=?,
+        Fecha_Actualizado=?
+
+    WHERE
+        Id = ?
+
+    `;
+    db.query(
+        sql,
+        [
+            usuario.Nombre,
+            usuario.Apellido,
+            usuario.Telefono,
+            usuario.Imagen,
+            new Date(),
+            usuario.Id
+        ], 
+        (err,res) => {
+            if(err){
+                console.log('ERROR: ',err);
+                result(err,null);
+            }
+            else{
+                console.log('Id del usuario actualizado: ',usuario.Id);
+                result(null,usuario.Id);
+            }
+        }
+    )
+}
+
+Usuarios.updateWitOutImage = (usuario,result)=> {
+
+    const sql=`
+    
+    UPDATE
+        usuarios
+    SET
+        Nombre =?,
+        Apellido= ?,
+        Telefono=?,
+        Fecha_Actualizado=?
+
+    WHERE
+        Id = ?
+
+    `;
+    db.query(
+        sql,
+        [
+            usuario.Nombre,
+            usuario.Apellido,
+            usuario.Telefono,
+            new Date(),
+            usuario.Id
+        ], 
+        (err,res) => {
+            if(err){
+                console.log('ERROR: ',err);
+                result(err,null);
+            }
+            else{
+                console.log('Id del usuario actualizado: ',usuario.Id);
+                result(null,usuario.Id);
+            }
+        }
+    )
 }
 
 module.exports=Usuarios;

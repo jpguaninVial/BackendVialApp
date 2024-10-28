@@ -164,6 +164,86 @@ module.exports = {
 
         });
 
+    },
+
+    async updateWithImage(req,res) {
+
+        
+
+        const usuario = JSON.parse(req.body.usuario); //capturo los datos del cliente
+
+        const files = req.files;
+
+        
+        console.log('Archivos recibidos:', files[0]);
+        
+        if(files.length > 0){
+            const path = `image_${Date.now()}`;
+            const url = await  storage(files[0],path);
+
+            if(url!=undefined &&  url!=null){
+
+                usuario.Imagen=url;
+              
+
+            }
+        }else{
+            return res.status(501).json({
+                success: false,
+                message: 'hubo un error con el registro de la imagen',
+                error: files
+            });
+        }
+
+        Usuario.update(usuario,(err,data)=>{
+
+            if(err){
+                return res.status(501).json({
+                    success: false,
+                    message: 'hubo un error con el registro del usuario',
+                    error: err
+                });
+            }
+
+            return res.status(201).json({
+                success: true,
+                message: 'Se actualizo correctamente',
+                error: usuario
+            });
+
+            
+
+        });
+
+    },
+
+    async updateWithOutImage(req,res) {
+
+        
+
+        const usuario = req.body; //capturo los datos del cliente
+
+       
+        Usuario.updateWithOutImage(usuario,(err,data)=>{
+
+            if(err){
+                return res.status(501).json({
+                    success: false,
+                    message: 'hubo un error con el registro del usuario',
+                    error: err
+                });
+            }
+
+            return res.status(201).json({
+                success: true,
+                message: 'Se actualizo correctamente',
+                error: usuario
+            });
+
+            
+
+        });
+
     }
 
 
