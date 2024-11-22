@@ -8,16 +8,30 @@ Usuarios.findById = (id, result) => {
     const sql=`
     
         SELECT
-            id,
-            Usuario,
-            Nombre,
-            Apellido,
-            Password,
-            imagen,
-        FORM
-            usuarios
+			CONVERT(u.Id,char) AS Id,
+            u.Usuario,
+            u.Nombre,
+            u.Apellido,
+            u.Password,
+            u.Telefono,
+            u.Imagen,
+            JSON_ARRAYAGG(
+				json_object(
+					'Id', CONVERT(r.Id,char),
+                    'Nombre', r.Nombre,
+                    'Ruta', r.Ruta
+                )
+            ) as Roles
+        FROM
+            usuarios as u
+		INNER JOIN
+			rolusuario as ro ON ro.IdUsuario = u.Id 
+        INNER JOIN
+			roles as r ON ro.IdRol = r.Id
         WHERE
-            id=?
+            u.Id=?
+		group by
+			u.Id
     
     `;
     db.query(
@@ -31,8 +45,8 @@ Usuarios.findById = (id, result) => {
                 result(err,null);
             }
             else{
-                console.log('Usuario obtenido: ',usuario);
-                result(null,usuario); 
+                console.log('Usuario obtenido: ',usuario[0]);
+                result(null,usuario[0]); 
             }
         }
     )
@@ -144,6 +158,7 @@ Usuarios.update = (usuario,result)=> {
         Nombre =?,
         Apellido= ?,
         Telefono=?,
+        Grupo=?,
         Imagen=?,
         Fecha_Actualizado=?
 
@@ -157,11 +172,12 @@ Usuarios.update = (usuario,result)=> {
             usuario.Nombre,
             usuario.Apellido,
             usuario.Telefono,
+            usuario.Grupo,
             usuario.Imagen,
             new Date(),
             usuario.Id
         ], 
-        (err,res) => {
+        (err,usuario) => {
             if(err){
                 console.log('ERROR: ',err);
                 result(err,null);
@@ -174,7 +190,7 @@ Usuarios.update = (usuario,result)=> {
     )
 }
 
-Usuarios.updateWitOutImage = (usuario,result)=> {
+Usuarios.updateWitOutImages = (usuario,result)=> {
 
     const sql=`
     
@@ -184,6 +200,7 @@ Usuarios.updateWitOutImage = (usuario,result)=> {
         Nombre =?,
         Apellido= ?,
         Telefono=?,
+        Grupo=?,
         Fecha_Actualizado=?
 
     WHERE
@@ -196,10 +213,11 @@ Usuarios.updateWitOutImage = (usuario,result)=> {
             usuario.Nombre,
             usuario.Apellido,
             usuario.Telefono,
+            usuario.Grupo,
             new Date(),
             usuario.Id
         ], 
-        (err,res) => {
+        (err,usuario) => {
             if(err){
                 console.log('ERROR: ',err);
                 result(err,null);
@@ -210,6 +228,170 @@ Usuarios.updateWitOutImage = (usuario,result)=> {
             }
         }
     )
+}
+
+Usuarios.getAll = (result) => {
+
+    const sql=`
+    
+        SELECT
+			CONVERT(u.Id,char) AS Id,
+            u.Usuario,
+            u.Nombre,
+            u.Apellido,
+            u.Telefono,
+            u.Imagen,
+            ro.IdRol AS IdRol,
+            r.Nombre as NombreRol,
+			pe.IdPeaje,
+            p.Nombre as NombrePaeje
+	            
+        FROM
+            usuarios as u
+		INNER JOIN
+			rolusuario as ro ON ro.IdUsuario = u.Id 
+        INNER JOIN
+			roles as r ON ro.IdRol = r.Id
+		INNER JOIN
+			usuariopeaje as pe ON pe.IdUsuario = u.Id 
+        INNER JOIN
+			peaje as p ON pe.IdPeaje = p.Id;
+    
+    `;
+    db.query(sql,(err,usuarios) => {
+            if(err){
+                console.log('ERROR: ',err);
+                result(err,null);
+            }
+            else{
+                console.log('Usuarios obtenidos: ',usuarios);
+                result(null,usuarios); 
+            }
+        }
+    )
+
+}
+
+Usuarios.findByRol = (id_rol, result) => {
+
+    const sql=`
+    
+    SELECT
+			CONVERT(u.Id,char) AS Id,
+            u.Usuario,
+            u.Nombre,
+            u.Apellido,
+            u.Telefono,
+            u.Imagen,
+            CONVERT(ro.IdRol,char) AS IdRol,
+            r.Nombre as NombreRol,
+			CONVERT(pe.IdPeaje,char)AS IdPeaje,
+            p.Nombre as NombrePeaje
+	            
+        FROM
+            usuarios as u
+		INNER JOIN
+			rolusuario as ro ON ro.IdUsuario = u.Id 
+        INNER JOIN
+			roles as r ON ro.IdRol = r.Id
+		INNER JOIN
+			usuariopeaje as pe ON pe.IdUsuario = u.Id 
+        INNER JOIN
+			peaje as p ON pe.IdPeaje = p.Id
+		where 
+			r.Id =?    
+      
+    `;
+    db.query(
+        sql,
+        [
+            id_rol
+        ], 
+        (err,myUser) => {
+            if(err){
+                console.log('ERROR: ',err);
+                result(err,null);
+            }
+            else{
+                console.log('Usuario obtenido: ',myUser);
+                result(null,myUser); 
+            }
+        }
+    )
+
+}
+
+Usuarios.findByGrupo = (id_grupo, result) => {
+
+    const sql=`
+    
+     SELECT
+			CONVERT(u.Id,char) AS Id,
+            u.Usuario,
+            u.Nombre,
+            u.Apellido,
+            u.Telefono,
+            u.Imagen,
+             CONVERT(u.Grupo,char) AS Grupo,
+            CONVERT(ro.IdRol,char) AS IdRol,
+            r.Nombre as NombreRol,
+			CONVERT(pe.IdPeaje,char)AS IdPeaje,
+            p.Nombre as NombrePeaje
+	            
+        FROM
+            usuarios as u
+		INNER JOIN
+			rolusuario as ro ON ro.IdUsuario = u.Id 
+        INNER JOIN
+			roles as r ON ro.IdRol = r.Id
+		INNER JOIN
+			usuariopeaje as pe ON pe.IdUsuario = u.Id 
+        INNER JOIN
+			peaje as p ON pe.IdPeaje = p.Id
+		where 
+			r.Id =3 && u.Grupo=?     
+      
+    `;
+    db.query(
+        sql,
+        [
+            id_grupo
+        ], 
+        (err,myUser) => {
+            if(err){
+                console.log('ERROR: ',err);
+                result(err,null);
+            }
+            else{
+                console.log('Usuario obtenido: ',myUser);
+                result(null,myUser); 
+            }
+        }
+    )
+
+}
+
+Usuarios.getGrupos = (result) => {
+
+    const sql=`
+    
+        SELECT DISTINCT CONVERT(grupo,char) AS Grupo
+			FROM usuarios;  
+          
+    
+    `;
+    db.query(sql,(err,grupos) => {
+            if(err){
+                console.log('ERROR: ',err);
+                result(err,null);
+            }
+            else{
+                console.log('Grupos obtenidos: ',grupos);
+                result(null,grupos); 
+            }
+        }
+    )
+
 }
 
 module.exports=Usuarios;

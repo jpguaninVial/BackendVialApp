@@ -5,7 +5,7 @@ const db=mysql.createConnection({
     host: 'localhost',
     user: 'root',
     password: '123456789',
-    database: 'asistencia_vial_db'
+    database: 'recaudacion_vial_db'
 
 });
 

@@ -1,12 +1,81 @@
 const { token } = require('morgan');
 const Rol=require('../models/rol');
+const Peaje=require('../models/peaje');
+
 const Usuario=require('../models/usuarios');
 const bcrypt=require('bcryptjs');
 const jwt=require('jsonwebtoken');
 const keys = require('../config/keys');
 const storage=require('../utils/cloud_storage');
+const cloud_storage = require('../utils/cloud_storage');
 
 module.exports = {
+
+    getAll (req, res) {
+
+        
+        Usuario.getAll((err, data) => {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    message: 'Error al obtener los usuarios',
+                    error: err
+                });
+            }
+    
+            return res.status(200).json(data);
+        });
+    },
+
+    getGrupos (req, res) {
+
+        
+        Usuario.getGrupos((err, data) => {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    message: 'Error al obtener los usuarios',
+                    error: err
+                });
+            }
+    
+            return res.status(200).json(data);
+        });
+    },
+
+    findByRol (req, res) {
+        
+        const id_rol=req.params.id_rol;
+        
+        Usuario.findByRol(id_rol,(err, data) => {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    message: 'Error al obtener los usuarios',
+                    error: err
+                });
+            }
+    
+            return res.status(200).json(data);
+        });
+    },
+
+    findByGrupo (req, res) {
+        
+        const id_grupo=req.params.id_grupo;
+        
+        Usuario.findByGrupo(id_grupo,(err, data) => {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    message: 'Error al obtener los usuarios',
+                    error: err
+                });
+            }
+    
+            return res.status(200).json(data);
+        });
+    },
 
 
     login(req,res){
@@ -142,7 +211,19 @@ module.exports = {
             }
 
             usuario.Id=`${data}`;
-            Rol.create(usuario.Id,1, (err, data) =>{
+            Rol.create(usuario.Id,usuario.IdRol, (err, data) =>{
+                if(err){
+                    return res.status(501).json({
+                        success: false,
+                        message: 'hubo un error con el registro del rol usuario',
+                        error: err
+                    });
+                }
+
+
+            });
+
+            Peaje.create(usuario.Id,usuario.IdPeaje, (err, data) =>{
                 if(err){
                     return res.status(501).json({
                         success: false,
@@ -205,11 +286,26 @@ module.exports = {
                 });
             }
 
-            return res.status(201).json({
-                success: true,
-                message: 'Se actualizo correctamente',
-                error: usuario
-            });
+
+            Usuario.findById(data, (err, myData) => {
+                if (err) {
+                    return res.status(501).json({
+                        success: false,
+                        message: 'Hubo un error con el registro del usuario',
+                        error: err
+                    });
+                }
+                
+                myData.session_token=usuario.session_token;
+
+
+                return res.status(201).json({
+                    success: true,
+                    message: 'El usuario se actualizo correctamente',
+                    data: myData
+                });
+            })
+
 
             
 
@@ -224,7 +320,7 @@ module.exports = {
         const usuario = req.body; //capturo los datos del cliente
 
        
-        Usuario.updateWithOutImage(usuario,(err,data)=>{
+        Usuario.updateWitOutImages(usuario,(err,data)=>{
 
             if(err){
                 return res.status(501).json({
@@ -234,11 +330,25 @@ module.exports = {
                 });
             }
 
-            return res.status(201).json({
-                success: true,
-                message: 'Se actualizo correctamente',
-                error: usuario
-            });
+            Usuario.findById(data, (err, myData) => {
+                if (err) {
+                    return res.status(501).json({
+                        success: false,
+                        message: 'Hubo un error con el registro del usuario',
+                        error: err
+                    });
+                }
+
+                myData.session_token=usuario.session_token;
+
+                
+
+                return res.status(201).json({
+                    success: true,
+                    message: 'El usuario se actualizo correctamente',
+                    data: myData
+                });
+            })
 
             
 

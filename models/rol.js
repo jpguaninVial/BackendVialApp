@@ -31,4 +31,22 @@ Rol.create=(id_usuario,id_rol,result) => {
     )
 }
 
+
+Rol.getAll = (result) => {
+    const sql = `
+        SELECT CONVERT(Id,char) AS Id, Nombre, ruta
+        FROM roles
+    `;
+
+    db.query(sql, (err, res) => {
+        if (err) {
+            console.log('ERROR: ', err);
+            result(err, null);
+        } else {
+            console.log('Roles obtenidos: ', res);
+            result(null, res);
+        }
+    });
+}
+
 module.exports=Rol;

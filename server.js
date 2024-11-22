@@ -12,6 +12,9 @@ const multer = require('multer');
 RUTAS IMPORTANTES
 */
 const usuarioRoutes = require('./routes/usuarioRoutes')
+const rolesRoutes = require('./routes/rolesRoutes');
+const peajeRoutes = require('./routes/peajeRoutes');
+
 
 
 app.use(logger('dev'));
@@ -41,6 +44,8 @@ LLamadas de RUTAS
 */
 
 usuarioRoutes(app,upload);
+rolesRoutes(app);
+peajeRoutes(app);
 
 
 
