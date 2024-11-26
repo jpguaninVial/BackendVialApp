@@ -283,6 +283,7 @@ Usuarios.findByRol = (id_rol, result) => {
             u.Apellido,
             u.Telefono,
             u.Imagen,
+            CONVERT(u.Grupo,char) AS Grupo,
             CONVERT(ro.IdRol,char) AS IdRol,
             r.Nombre as NombreRol,
 			CONVERT(pe.IdPeaje,char)AS IdPeaje,
@@ -376,7 +377,7 @@ Usuarios.getGrupos = (result) => {
     const sql=`
     
         SELECT DISTINCT CONVERT(grupo,char) AS Grupo
-			FROM usuarios;  
+			FROM usuarios where Grupo Is not null; 
           
     
     `;

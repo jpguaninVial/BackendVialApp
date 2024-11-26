@@ -116,6 +116,7 @@ module.exports = {
                     Apellido: myUsuario.Apellido,
                     Telefono: myUsuario.Telefono,
                     Imagen: myUsuario.Imagen,
+                    IdPeaje: myUsuario.IdPeaje,
                     session_token: `JWT ${token}`,
                     Roles: myUsuario.Roles
                 }
@@ -160,11 +161,38 @@ module.exports = {
                 });
             }
 
-            return res.status(201).json({
-                success: true,
-                message: 'El registro se realizo correctamente',
-                error: data
+            usuario.Id=`${data}`;
+            Rol.create(usuario.Id,usuario.IdRol, (err, data) =>{
+                if(err){
+                    return res.status(501).json({
+                        success: false,
+                        message: 'hubo un error con el registro del rol usuario',
+                        error: err
+                    });
+                }
+
+
             });
+
+            Peaje.create(usuario.Id,usuario.IdPeaje, (err, data) =>{
+                if(err){
+                    return res.status(501).json({
+                        success: false,
+                        message: 'hubo un error con el registro del rol usuario',
+                        error: err
+                    });
+                }
+
+                    
+                return res.status(201).json({
+                    success: true,
+                    message: 'El registro se realizo correctamente',
+                    error: usuario
+                });
+
+            });
+
+            
 
         });
 
@@ -287,24 +315,48 @@ module.exports = {
             }
 
 
-            Usuario.findById(data, (err, myData) => {
-                if (err) {
-                    return res.status(501).json({
-                        success: false,
-                        message: 'Hubo un error con el registro del usuario',
-                        error: err
-                    });
-                }
+                Usuario.findById(data, (err, myData) => {
+                    if (err) {
+                        return res.status(501).json({
+                            success: false,
+                            message: 'Hubo un error con el registro del usuario',
+                            error: err
+                        });
+                    }
                 
-                myData.session_token=usuario.session_token;
+                    Rol.update(usuario.Id,usuario.IdRol, (err, data) =>{
+                        if(err){
+                            return res.status(501).json({
+                                success: false,
+                                message: 'hubo un error con el registro del rol usuario',
+                                error: err
+                            });
+                        }
+        
+        
+                    });
 
+                Peaje.update(usuario.Id,usuario.IdPeaje, (err, data) =>{
+                    if(err){
+                        return res.status(501).json({
+                            success: false,
+                            message: 'hubo un error con el registro del peaje usuario',
+                            error: err
+                        });
+                    }
+    
+    
+                });
 
                 return res.status(201).json({
                     success: true,
                     message: 'El usuario se actualizo correctamente',
                     data: myData
                 });
+    
             })
+       
+            
 
 
             
@@ -338,17 +390,43 @@ module.exports = {
                         error: err
                     });
                 }
-
-                myData.session_token=usuario.session_token;
-
-                
-
-                return res.status(201).json({
-                    success: true,
-                    message: 'El usuario se actualizo correctamente',
-                    data: myData
+            
+                Rol.update(usuario.Id,usuario.IdRol, (err, data) =>{
+                    if(err){
+                        return res.status(501).json({
+                            success: false,
+                            message: 'hubo un error con el registro del rol usuario',
+                            error: err
+                        });
+                    }
+    
+    
                 });
-            })
+
+            Peaje.update(usuario.Id,usuario.IdPeaje, (err, data) =>{
+                if(err){
+                    return res.status(501).json({
+                        success: false,
+                        message: 'hubo un error con el registro del peaje usuario',
+                        error: err
+                    });
+                }
+
+
+            });
+
+            return res.status(201).json({
+                success: true,
+                message: 'El usuario se actualizo correctamente',
+                data: myData
+            });
+
+        })
+   
+
+            
+
+            
 
             
 

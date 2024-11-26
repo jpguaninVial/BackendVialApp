@@ -31,6 +31,37 @@ Rol.create=(id_usuario,id_rol,result) => {
     )
 }
 
+Rol.update=(id_usuario,id_rol,result) => {
+    const sql=`
+       UPDATE
+        rolusuario
+    SET
+        IdRol =?,
+        FechaAsignacion=?
+
+    WHERE
+        IdUsuario = ?
+    `;
+    db.query(
+        sql,
+        [
+            id_rol, 
+            new Date(),
+            id_usuario
+        ], 
+        (err,res) => {
+            if(err){
+                console.log('ERROR: ',err);
+                result(err,null);
+            }
+            else{
+                console.log('Id del nuevo rolusuario: ',res.insertId);
+                result(null,res.insertId);
+            }
+        }
+    )
+}
+
 
 Rol.getAll = (result) => {
     const sql = `
