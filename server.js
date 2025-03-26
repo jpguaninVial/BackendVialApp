@@ -6,6 +6,9 @@ const logger = require('morgan');
 const cors=require('cors');
 const passport=require('passport');
 const multer = require('multer');
+const { config } = require('dotenv');
+config();
+const IP_NODEJS = process.env.SERVIDOR_NODEJS;
 
 
 /*
@@ -39,7 +42,8 @@ require('./config/passport')(passport);
 
 app.disable('x-powered-by');
 
-const port=process.env.PORT || 3000;    
+const port=process.env.PORT || 5000;  
+
 app.set('port',port);
 
 const upload = multer({
@@ -61,9 +65,9 @@ bovedaRoutes(app);
 
 
 
-server.listen(3000,'192.168.80.25' || 'localhost',function(){
+server.listen(port,IP_NODEJS|| 'localhost',function(){
 
-    console.log('Servidor de asistencia vial ', port,' Iniciada... ');
+    console.log('Servidor de asistencia vial','Iniciada... ',);
 }); 
 
 app.get('/',(req,res)=>{
