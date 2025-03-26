@@ -1,83 +1,68 @@
-const db=require('../config/config');
+const sql = require('mssql');
 const Peaje={};
+const { executeQuery}  = require('./executeQuery.js');
 
-Peaje.create=(id_usuario,id_peaje,result) => {
-    const sql=`
+
+Peaje.create= async(id_usuario,id_peaje,result) => {
+    const query=`
         INSERT INTO
             usuariopeaje(
                 IdUsuario,
                 IdPeaje,
                 FechaAsignacion
-            )
-        VALUES(?, ?, ?)
+            )OUTPUT Inserted.Id 
+        VALUES(@id_usuario, @id_peaje, GETDATE())
     `;
-    db.query(
-        sql,
-        [
-            id_usuario,
-            id_peaje, 
-            new Date()
-        ], 
-        (err,res) => {
-            if(err){
-                console.log('ERROR: ',err);
-                result(err,null);
-            }
-            else{
-                console.log('Id del nuevo peaje-usuario: ',res.insertId);
-                result(null,res.insertId);
-            }
-        }
-    )
+    try {
+        const result = await executeQuery(query, [
+            { name: 'id_usuario', type: sql.Int, value: id_usuario },
+            { name: 'id_peaje', type: sql.Int, value: id_peaje }
+                ]);
+        return result[0] || null; // Retorna el ID insertado o null si falla
+    } catch (error) {
+        console.error('❌ ERROR al obtener la bóveda:', error);
+        throw error;
+    }
 }
 
-Peaje.update=(id_usuario,id_peaje,result) => {
-    const sql=`
+Peaje.update=async(id_usuario,id_peaje) => {
+    const query=`
        UPDATE
         usuariopeaje
     SET
-        IdPeaje =?,
-        FechaAsignacion=?
-
+        IdPeaje =@id_peaje,
+        FechaAsignacion=GETDATE()
     WHERE
-        IdUsuario = ?
+        IdUsuario = @id_usuario;
     `;
-    db.query(
-        sql,
-        [
-            id_peaje, 
-            new Date(),
-            id_usuario
-        ], 
-        (err,res) => {
-            if(err){
-                console.log('ERROR: ',err);
-                result(err,null);
-            }
-            else{
-                console.log('Id del nuevo usuario peaje: ',res.insertId);
-                result(null,res.insertId);
-            }
-        }
-    )
+    try {
+        const result = await executeQuery(query, [
+            { name: 'id_peaje', type: sql.Int, value: id_peaje },
+            { name: 'id_usuario', type: sql.Int, value: id_usuario }
+                ]);
+
+
+        return result || null; // Retorna el ID insertado o null si falla
+    } catch (error) {
+        console.error('❌ ERROR al actualizar peaje:', error);
+        throw error;
+    }
 }
 
 
-Peaje.getAll = (result) => {
-    const sql = `
-        SELECT CONVERT(Id,char) AS Id, Nombre
+Peaje.getAll = async() => {
+    const query = `
+        SELECT 
+        CAST(Id AS NVARCHAR) AS Id,
+        Nombre
         FROM peaje
     `;
-
-    db.query(sql, (err, res) => {
-        if (err) {
-            console.log('ERROR: ', err);
-            result(err, null);
-        } else {
-            console.log('Peajes obtenidos: ', res);
-            result(null, res);
-        }
-    });
+    try {
+        return executeQuery(query);// Retorna el ID insertado o null si falla
+    } catch (error) {
+        console.error('❌ ERROR al obtener peaje:', error);
+        throw error;
+    }
 }
 
 module.exports=Peaje;

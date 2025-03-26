@@ -8,23 +8,22 @@ const Usuarios = require('../models/usuarios');
 module.exports = (passport)=>{
 
     let opts = {};
-    opts.jwtFromRequest = ExtractJwt.fromAuthHeaderWithScheme('jwt');
+    opts.jwtFromRequest = ExtractJwt.fromAuthHeaderWithScheme('jwt'); // ✅ Cambio importante
     opts.secretOrKey = Key.secretOrKey;
 
-    passport.use(new JwtStrategy(opts, (jwt_payload,done)=> {
+    passport.use(new JwtStrategy(opts, async (jwt_payload,done)=> {
 
-        Usuarios.findById(jwt_payload.id,(err,usuario)=>{
-
-            if(err){
-                return done(err,null);
-            }
-            if(usuario){
-                return done(null,usuario);
-            }else{
+        try {
+            const usuario = await Usuarios.findById(jwt_payload.id);
+            
+            if (usuario) {
+                return done(null, usuario);
+            } else {
                 return done(null, false);
             }
-
-        });
+        } catch (err) {
+            return done(err, false);
+        }
 
     }));
 }

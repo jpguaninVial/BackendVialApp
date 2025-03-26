@@ -1,83 +1,70 @@
-const db=require('../config/config');
+const sql = require('mssql');
 const Rol={};
+const { executeQuery}  = require('./executeQuery.js');
 
-Rol.create=(id_usuario,id_rol,result) => {
-    const sql=`
+
+Rol.create=async (id_usuario,id_rol) => {
+    const query=`
         INSERT INTO
             rolusuario(
                 IdUsuario,
                 IdRol,
                 FechaAsignacion
             )
-        VALUES(?, ?, ?)
+                OUTPUT Inserted.Id
+        VALUES(@id_usuario, @id_rol,GETDATE());
     `;
-    db.query(
-        sql,
-        [
-            id_usuario,
-            id_rol, 
-            new Date()
-        ], 
-        (err,res) => {
-            if(err){
-                console.log('ERROR: ',err);
-                result(err,null);
-            }
-            else{
-                console.log('Id del nuevo rolusuario: ',res.insertId);
-                result(null,res.insertId);
-            }
-        }
-    )
+    try {
+        const result = await executeQuery(query, [
+            { name: 'id_usuario', type: sql.Int, value: id_usuario },
+            { name: 'id_rol', type: sql.Int, value: id_rol }
+        ]);
+
+        return result[0]?.Id || null; // Retorna el ID insertado o null si falla
+    } catch (error) {
+        console.error('❌ ERROR al crear rol usuario:', error);
+        throw error;
+    }
 }
+Rol.update = async (id_usuario, id_rol) => {
+   
+        const query = `
+            UPDATE rolusuario
+            SET IdRol = @IdRol,
+                FechaAsignacion = @FechaAsignacion
+            WHERE IdUsuario = @IdUsuario
+        `;
 
-Rol.update=(id_usuario,id_rol,result) => {
-    const sql=`
-       UPDATE
-        rolusuario
-    SET
-        IdRol =?,
-        FechaAsignacion=?
+      
 
-    WHERE
-        IdUsuario = ?
-    `;
-    db.query(
-        sql,
-        [
-            id_rol, 
-            new Date(),
-            id_usuario
-        ], 
-        (err,res) => {
-            if(err){
-                console.log('ERROR: ',err);
-                result(err,null);
-            }
-            else{
-                console.log('Id del nuevo rolusuario: ',res.insertId);
-                result(null,res.insertId);
-            }
+        try {
+            const result = await executeQuery(query, [
+                { name: 'IdRol', type: sql.Int, value: id_rol },
+                { name: 'FechaAsignacion', type: sql.DateTime, value: new Date() },
+               { name: 'IdUsuario', type: sql.Int, value: id_usuario }
+            ]);
+    
+            return result || null; // Retorna el ID insertado o null si falla
+        } catch (error) {
+            console.error('❌ ERROR al crear rol usuario:', error);
+            throw error;
         }
-    )
-}
+};
 
+Rol.getAll = async (result) => {
+    try {
+        const query = `
+            SELECT CAST(Id AS NVARCHAR) AS Id, Nombre, Ruta
+            FROM roles
+        `;
 
-Rol.getAll = (result) => {
-    const sql = `
-        SELECT CONVERT(Id,char) AS Id, Nombre, ruta
-        FROM roles
-    `;
+        const roles = await executeQuery(query);
 
-    db.query(sql, (err, res) => {
-        if (err) {
-            console.log('ERROR: ', err);
-            result(err, null);
-        } else {
-            console.log('Roles obtenidos: ', res);
-            result(null, res);
-        }
-    });
-}
+        return roles;        
 
+    } catch (err) {
+        console.error('❌ ERROR en Rol.getAll:', err);
+        return err;
+    }
+};
 module.exports=Rol;
