@@ -696,10 +696,10 @@ Movimientos.updateLiquidacion = async (movimiento)=> {
         { name: 'IdSupervisor', type: sql.BigInt, value: movimiento.IdSupervisor },
         { name: 'ParteTrabajo', type: sql.BigInt, value: movimiento.ParteTrabajo },
         { name: 'Anulaciones', type: sql.Int, value: movimiento.Anulaciones  },
-        { name: 'ValorAnulaciones', type: sql.Int, value: movimiento.ValorAnulaciones  },
+        { name: 'ValorAnulaciones', type: sql.Float, value: movimiento.ValorAnulaciones  },
         { name: 'Simulaciones', type: sql.Int, value: movimiento.Simulaciones  },
-        { name: 'ValorSimulaciones', type: sql.Int, value: movimiento.ValorSimulaciones  },
-        { name: 'Sobrante', type: sql.Int, value: movimiento.Sobrante  },
+        { name: 'ValorSimulaciones', type: sql.Float, value: movimiento.ValorSimulaciones  },
+        { name: 'Sobrante', type: sql.Float, value: movimiento.Sobrante  },
         { name: 'Id', type: sql.Int, value: movimiento.Id  }
     ];
 
@@ -780,10 +780,10 @@ Movimientos.updateLiquidacionTurno = async (movimiento)=> {
         { name: 'Recibe_1c', type: sql.Int, value: movimiento.Recibe_1c },
 
         { name: 'Anulaciones', type: sql.Int, value: movimiento.Anulaciones  },
-        { name: 'ValorAnulaciones', type: sql.Int, value: movimiento.ValorAnulaciones  },
+        { name: 'ValorAnulaciones', type: sql.Float, value: movimiento.ValorAnulaciones  },
         { name: 'Simulaciones', type: sql.Int, value: movimiento.Simulaciones  },
-        { name: 'ValorSimulaciones', type: sql.Int, value: movimiento.ValorSimulaciones  },
-        { name: 'Sobrante', type: sql.Int, value: movimiento.Sobrante  },
+        { name: 'ValorSimulaciones', type: sql.Float, value: movimiento.ValorSimulaciones  },
+        { name: 'Sobrante', type: sql.Float, value: movimiento.Sobrante  },
         { name: 'Id', type: sql.Int, value: movimiento.Id  }
     ];
 

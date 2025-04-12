@@ -17,7 +17,8 @@ module.exports = {
             } else {
                 turno.Turno = 1; // Turno 1
             }
-    
+
+            console.log('Hora asignacion: ',hora)
             // 🔍 Verificar si el cajero ya tiene un turno asignado
             const existingTurno = await Turno.findTurnoById(id_cajero);
             if (existingTurno && existingTurno.length > 0) {  
@@ -101,7 +102,7 @@ module.exports = {
   
           // 🕒 Asignar el turno adecuado según la hora actual
           const ahora = new Date();
-          const hora = ahora.getHours();
+          const hora = 23; //ahora.getHours();
   
           turnos.forEach(turno => {
               if (hora >= 7 && hora < 15) {

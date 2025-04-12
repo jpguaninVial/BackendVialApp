@@ -193,9 +193,9 @@ module.exports = {
             const currentHour = localTime.getUTCHours();
             let fecha_inicio = new Date(localTime);
 
-            if (currentHour >= 0 && currentHour < 8) {
+            if (currentHour >= 1 && currentHour < 9) {
                 fecha_inicio.setUTCHours(23, 0, 0, 0); // 00:00 local
-            } else if (currentHour >= 8 && currentHour < 16) {
+            } else if (currentHour >= 9 && currentHour < 17) {
                 fecha_inicio.setUTCHours(7, 0, 0, 0); // 08:00 local
             } else {
                 fecha_inicio.setUTCHours(15, 0, 0, 0); // 16:00 local
@@ -204,7 +204,7 @@ module.exports = {
             // Fecha fin es la hora actual en la zona horaria local
             const fecha_fin = localTime;
             
-    
+            console.log("Fecha inicio:",fecha_inicio,"Fecha fin",fecha_fin);
             // Llamar a la función que realiza la consulta SQL
             const movimientos = await Movimientos.findByDateTipoMovimiento(
                 fecha_inicio,
@@ -389,18 +389,19 @@ module.exports = {
             const currentHour = localTime.getUTCHours();
             let fecha_inicio = new Date(localTime);
 
-            if (currentHour >= 0 && currentHour < 8) {
-                fecha_inicio.setUTCHours(23, 0, 0, 0); // 00:00 local
-            } else if (currentHour >= 8 && currentHour < 16) {
-                fecha_inicio.setUTCHours(7, 0, 0, 0); // 08:00 local
+            if (currentHour >= 1 && currentHour < 9) {
+                fecha_inicio.setUTCHours(1, 0, 0, 0); // 00:00 local
+            } else if (currentHour >= 9 && currentHour < 17) {
+                fecha_inicio.setUTCHours(9, 0, 0, 0); // 08:00 local
             } else {
-                fecha_inicio.setUTCHours(15, 0, 0, 0); // 16:00 local
+                fecha_inicio.setUTCHours(17, 0, 0, 0); // 16:00 local
             }
 
             // Fecha fin es la hora actual en la zona horaria local
             const fecha_fin = localTime;
             
 
+            console.log('Fecha inicio: ',fecha_inicio,'Fecha fin: ',fecha_fin);
 
             const movimientos = await   Movimientos.getRetirosParcialesByDate(id_peaje,fecha_inicio,fecha_fin);
     
@@ -614,21 +615,21 @@ module.exports = {
             const fecha_fin = localTime;
 
     
-            // 🕒 Si la hora actual es menor que 08:00
-            if (currentHour < 8) {
+            // 🕒 Si la hora actual es menor que 08:00 currentHour >= 8 && currentHour < 19
+            if (currentHour < 2) {
                 fecha_inicio.setDate(fecha_inicio.getDate() - 1); // Día anterior
-                fecha_inicio.setUTCHours(0, 30, 0, 0); // 00:30 AM
-                fecha_fin.setUTCHours(0, 40, 0, 0); // Día actual hasta 00:30 AM
+                fecha_inicio.setUTCHours(1, 30, 0, 0); // 00:30 AM
+                fecha_fin.setUTCHours(1, 30, 0, 0); // Día actual hasta 00:30 AM
             } else {
                 // 🕒 Si la hora actual es mayor o igual a 08:00
-                fecha_inicio.setUTCHours(0, 30, 0, 0); // Mismo día a las 00:30 AM
+                fecha_inicio.setUTCHours(1, 30, 0, 0); // Mismo día a las 00:30 AM
                 // fecha_fin se mantiene con la hora actual
+                console.log('POR AQUI PASO',fecha_inicio,fecha_fin);
 
             }
     
 
            
-    
             const movimientos = await Movimientos.getMovimientosReporteRetiros(id_peaje, fecha_inicio, fecha_fin);
             return res.status(200).json(movimientos);
     
