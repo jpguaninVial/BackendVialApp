@@ -194,7 +194,10 @@ module.exports = {
             let fecha_inicio = new Date(localTime);
 
             if (currentHour >= 1 && currentHour < 9) {
-                fecha_inicio.setUTCHours(23, 0, 0, 0); // 00:00 local
+                const yesterday = new Date(now);
+                yesterday.setDate(yesterday.getDate() - 1); // Ir al día anterior
+                yesterday.setUTCHours(23, 0, 0, 0); // Establecer hora a 00:00:00
+                fecha_inicio = yesterday;
             } else if (currentHour >= 9 && currentHour < 17) {
                 fecha_inicio.setUTCHours(7, 0, 0, 0); // 08:00 local
             } else {
@@ -288,6 +291,31 @@ module.exports = {
 
             const movimiento = req.body; //capturo los datos del cliente
             const movimientos = await  Movimientos.updateApertura(movimiento);
+    
+        
+            return res.status(201).json({
+                success: true,
+                message: 'La apertura se actualizo correctamente',
+                data: movimientos
+            });
+
+    
+        } catch (error) {
+            console.error("❌ ERROR en updateApertura:", error);
+            return res.status(500).json({
+                success: false,
+                message: 'Error interno del servidor al registrar movimientos.',
+                error: error.message
+            });
+        }  
+    },
+
+    async updateEstadoMovimiento(req,res) {
+    
+        try {
+
+            const movimiento = req.body; //capturo los datos del cliente
+            const movimientos = await  Movimientos.updateEstadoMovimiento(movimiento);
     
         
             return res.status(201).json({

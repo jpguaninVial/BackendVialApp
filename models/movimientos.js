@@ -384,6 +384,7 @@ Movimientos.findByTurno = async (id_turno) => {
             CONCAT(uc.Nombre, ' ', uc.Apellido) AS NombreCajero,
             uc.Firma as FirmaCajero,
             us.Firma as FirmaSupervisor,
+            CAST(m.Estado AS NVARCHAR) AS Estado,
             CAST(m.Fecha AS NVARCHAR) AS Fecha,
             CAST(m.Recibe_1c AS NVARCHAR) AS Recibe_1c,
             CAST(m.Recibe_5c AS NVARCHAR) AS Recibe_5c,
@@ -601,7 +602,7 @@ Movimientos.getLiquidacionesByDate = async (id_peaje,fecha_inicio,fecha_fin) => 
         INNER JOIN
             rolusuario AS ru ON u.Id = ru.IdUsuario
         WHERE
-            m.IdTipoMovimiento = 4 
+            (m.IdTipoMovimiento = 4 or m.IdTipoMovimiento=6)
             AND m.IdPeaje = @IdPeaje
             AND m.Fecha BETWEEN @fecha_inicio AND @fecha_fin
             AND ru.IdRol != 4; 
@@ -700,6 +701,32 @@ Movimientos.updateLiquidacion = async (movimiento)=> {
         { name: 'Simulaciones', type: sql.Int, value: movimiento.Simulaciones  },
         { name: 'ValorSimulaciones', type: sql.Float, value: movimiento.ValorSimulaciones  },
         { name: 'Sobrante', type: sql.Float, value: movimiento.Sobrante  },
+        { name: 'Id', type: sql.Int, value: movimiento.Id  }
+    ];
+
+    try {
+        const result = await executeQuery(query, params);
+        return result; // Devuelve el Id del nuevo movimiento
+    } catch (error) {
+        console.error('❌ ERROR en updateLiquidacion:', error);
+        throw error;
+    }
+}
+
+Movimientos.updateEstadoMovimiento = async (movimiento)=> {
+
+    const query=`
+    
+    UPDATE
+        movimientos
+    SET
+        Estado=@Estado
+    WHERE
+        Id = @Id
+
+    `;
+    const params = [
+        { name: 'Estado', type: sql.Int, value: movimiento.Estado },
         { name: 'Id', type: sql.Int, value: movimiento.Id  }
     ];
 

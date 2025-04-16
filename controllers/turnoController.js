@@ -102,7 +102,7 @@ module.exports = {
   
           // 🕒 Asignar el turno adecuado según la hora actual
           const ahora = new Date();
-          const hora = 23; //ahora.getHours();
+          const hora = ahora.getHours();
   
           turnos.forEach(turno => {
               if (hora >= 7 && hora < 15) {
