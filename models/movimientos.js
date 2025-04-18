@@ -635,7 +635,7 @@ Movimientos.getFortiusByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
             CAST(m.IdTipoMovimiento AS NVARCHAR) AS IdTipoMovimiento,
             CAST(m.Fecha AS NVARCHAR) AS Fecha,
             CAST(m.Via AS NVARCHAR) AS Via,
-            us.Nombre as NombreSupervisor,
+            CONCAT(us.Nombre, ' ', us.Apellido) AS NombreSupervisor,  
             CAST(m.Turno AS NVARCHAR) AS Turno,
             CAST(m.Entrega_1c AS NVARCHAR) AS Entrega_1c,
             CAST(m.Entrega_5c AS NVARCHAR) AS Entrega_5c,

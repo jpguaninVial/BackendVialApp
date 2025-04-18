@@ -193,15 +193,20 @@ module.exports = {
             const currentHour = localTime.getUTCHours();
             let fecha_inicio = new Date(localTime);
 
-            if (currentHour >= 1 && currentHour < 9) {
+            if (currentHour >= 2 && currentHour < 9) {
                 const yesterday = new Date(now);
                 yesterday.setDate(yesterday.getDate() - 1); // Ir al día anterior
                 yesterday.setUTCHours(23, 0, 0, 0); // Establecer hora a 00:00:00
                 fecha_inicio = yesterday;
             } else if (currentHour >= 9 && currentHour < 17) {
                 fecha_inicio.setUTCHours(7, 0, 0, 0); // 08:00 local
-            } else {
+            } else if (currentHour >= 17) {
                 fecha_inicio.setUTCHours(15, 0, 0, 0); // 16:00 local
+            }else{
+                const yesterday = new Date(now);
+                yesterday.setDate(yesterday.getDate() - 1); // Ir al día anterior
+                yesterday.setUTCHours(15, 0, 0, 0); // Establecer hora a 00:00:00
+                fecha_inicio = yesterday;
             }
 
             // Fecha fin es la hora actual en la zona horaria local
