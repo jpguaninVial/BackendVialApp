@@ -1,3 +1,4 @@
+const { get } = require('http');
 const Turno = require('../models/turno');
 
 module.exports = {
@@ -89,6 +90,27 @@ module.exports = {
         
     },
 
+    async enviarBoveda (req, res) {
+
+        try {
+          const id_cajero=req.body.IdCajero;
+          const id_turno=req.body.IdTurno;
+
+          const turno = await  Turno.enviarABoveda(id_cajero,id_turno);
+  
+          return res.status(200).json(turno);
+  
+      } catch (error) {
+          console.error("❌ ERROR en Turno.deletes:", error);
+          return res.status(500).json({
+              success: false,
+              message: 'Error interno del servidor al obtener turnos.',
+              error: error.message
+          });
+      }
+        
+    },
+
     async createBatch(req, res) {
       try {
           const turnos = req.body; // Recibir array de turnos desde el request
@@ -103,17 +125,33 @@ module.exports = {
           // 🕒 Asignar el turno adecuado según la hora actual
           const ahora = new Date();
           const hora = ahora.getHours();
+          
+
+                // Verificar si algún cajero ya tiene un turno asignado
+        for (const turno of turnos) {
+            
+            // 🔍 Verificar si el cajero ya tiene un turno asignado
+            const existingTurno = await Turno.findTurnoById(turno.IdCajero);
+            
+            if (existingTurno && existingTurno.length > 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'El cajero ya tiene un turno asignado',
+            });
+            }
+            
+            // Asignar el turno adecuado según la hora actual
+            if (hora >= 7 && hora < 15) {
+            turno.Turno = 2; // Turno 2: 7:00 AM - 3:00 PM
+            } else if (hora >= 15 && hora < 23) {
+            turno.Turno = 3; // Turno 3: 3:00 PM - 11:00 PM
+            } else {
+            turno.Turno = 1; // Turno 1: 11:00 PM - 7:00 AM
+            }
+        }
   
-          turnos.forEach(turno => {
-              if (hora >= 7 && hora < 15) {
-                  turno.Turno = 2; // Turno 2: 7:00 AM - 3:00 PM
-              } else if (hora >= 15 && hora < 23) {
-                  turno.Turno = 3; // Turno 3: 3:00 PM - 11:00 PM
-              } else {
-                  turno.Turno = 1; // Turno 1: 11:00 PM - 7:00 AM
-              }
-          });
-  
+
+
           // 🔹 Insertar los turnos en lote en la base de datos
           const insertedTurnos = await Turno.bulkCreate(turnos);
   
@@ -133,6 +171,24 @@ module.exports = {
       }
   },
   
+    async getAll(req,res){
+
+        try{
+            
+            const id_turno=req.body.IdTurno;
+            const turno = await Turno.getAll(id_turno);
+            return res.status(200).json(turno);
+
+        } catch (error) {
+            console.error("❌ ERROR en getAllUsuarios:", error);
+            return res.status(500).json({
+                success: false,
+                message: 'Error interno del servidor al obtener usuarios.',
+                error: error.message
+            });
+        }
+
+    },
     
     async updateVia (req, res) {
 

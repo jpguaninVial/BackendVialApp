@@ -113,7 +113,7 @@ Usuarios.findByUsuario = async (usuario) => {
             user.Roles = [];
         }
 
-        console.log("✅ Usuario encontrado:", user);
+        console.log("✅ Usuario encontrado:");
         return user;
 
     } catch (error) {
@@ -171,8 +171,56 @@ Usuarios.findByEstadoTurno = (id_estado,id_peaje) => {
 
 }
 
+Usuarios.findByTurno = (id_turno) => {
 
-Usuarios.updateUsuario = async (usuario, incluirImagen) => {
+    const query=`
+    
+     
+    SELECT
+			CAST(u.Id as nvarchar) AS Id,
+            u.Usuario,
+            u.Nombre,
+            u.Apellido,
+            u.Telefono,
+            u.Imagen,
+            CAST(tc.Id as NVARCHAR) as IdTurno,
+            CAST(tc.Turno as NVARCHAR) as Turno,
+            CAST(tc.Via as NVARCHAR) as Via,
+             CAST(u.Grupo as NVARCHAR) AS Grupo,
+            CAST(ro.IdRol as NVARCHAR) AS IdRol,
+            r.Nombre as NombreRol,
+			CAST(pe.IdPeaje as NVARCHAR)AS IdPeaje,
+            p.Nombre as NombrePeaje
+	            
+        FROM
+            usuarios as u
+		INNER JOIN
+			rolusuario as ro ON ro.IdUsuario = u.Id 
+        INNER JOIN
+			roles as r ON ro.IdRol = r.Id
+		INNER JOIN
+			usuariopeaje as pe ON pe.IdUsuario = u.Id 
+        INNER JOIN
+			peaje as p ON pe.IdPeaje = p.Id
+		INNER JOIN
+			turnocajero as tc ON tc.IdCajero = u.Id
+		where 
+			tc.Id=@Id
+      
+    `;
+    try {
+        return executeQuery(query, [
+            { name: 'Id', type: sql.Int, value: id_turno }
+        ]);
+    } catch (error) {
+        console.error('❌ ERROR al obtener la usuarios:', error);
+        throw error;
+    }
+
+}
+
+
+Usuarios.updateUsuario = async (usuario, incluirImagen,incluirFirma) => {
     let query = `
         UPDATE usuarios SET 
             Nombre = @Nombre,
@@ -184,6 +232,10 @@ Usuarios.updateUsuario = async (usuario, incluirImagen) => {
 
     if (incluirImagen) {
         query += `, Imagen = @Imagen`;
+    }
+    
+    if (incluirFirma) {
+        query += `, Firma = @Firma`;
     }
 
     query += ` WHERE Id = @Id;`;
@@ -200,22 +252,36 @@ Usuarios.updateUsuario = async (usuario, incluirImagen) => {
         params.push({ name: 'Imagen', type: sql.NVarChar, value: usuario.Imagen });
     }
 
+    if (incluirFirma) {
+        params.push({ name: 'Firma', type: sql.NVarChar, value: usuario.Firma });
+    }
+
+
     await executeQuery(query, params);
     return usuario.Id;
 };
 
 Usuarios.update = async (usuario, result) => {
-    return Usuarios.updateUsuario(usuario, true, result); // Permite actualizar la imagen
+    return Usuarios.updateUsuario(usuario, true, false, result); // Permite actualizar la imagen
 };
 
 Usuarios.updatePeaje = async (usuario, result) => {
-    return Usuarios.updateUsuario(usuario, true, result); // Permite actualizar la imagen
+    return Usuarios.updateUsuario(usuario, true,false, result); // Permite actualizar la imagen
 };
 
 Usuarios.updateWitOutImages = async (usuario, result) => {
-    return Usuarios.updateUsuario(usuario, false, result); // No actualiza la imagen
+    return Usuarios.updateUsuario(usuario, false,false, result); // No actualiza la imagen
 };
 
+
+Usuarios.updateWithSignature = async (usuario, result) => {
+    return Usuarios.updateUsuario(usuario, false, true, result); // No actualiza la imagen
+};
+
+
+Usuarios.updateWithSignatureAndImage = async (usuario, result) => {
+    return Usuarios.updateUsuario(usuario, true, true, result); // No actualiza la imagen
+};
 
 // 🔹 Obtener todos los usuarios
 Usuarios.getAll = async () => {

@@ -23,7 +23,7 @@ const config2 = {
     max: 13, // Aumentar si es necesario
     min: 2,
     idleTimeoutMillis: 30000
-}
+    }
 };
 
 

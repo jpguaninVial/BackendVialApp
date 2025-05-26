@@ -66,21 +66,44 @@ Turno.enviarATurno=async (id_cajero) => {
     }
 }
 
+Turno.enviarABoveda=async (id_cajero,id_turno) => {
+    const query=`
+        update 
+            turnocajero 
+        set Estado=2
+        WHERE IdCajero=@IdCajero and Id=@Id;
+    `;
+    try {
+        const result = await executeQuery(query, [
+            { name: 'IdCajero', type: sql.Int, value: id_cajero },
+            { name: 'Id', type: sql.Int, value: id_turno }
+                ]);
+        return result || null; // Retorna el ID insertado o null si falla
+    } catch (error) {
+        console.error('❌ ERROR al obtener la bóveda:', error);
+        throw error;
+    }
+}
 
 
-Turno.getAll = async () => {
+
+Turno.getAll = async (id) => {
     const query = `
         SELECT 
-        CAST(Id,char) AS Id, 
-        CAST(IdSupervisor,char) AS IdSupervisor, 
-        CAST(IdCajero,char) AS IdCajero, 
-        CAST(Turno,char) AS Turno, 
-        CAST(Estado,char) AS Estado
+        CAST(Id AS NVARCHAR) AS Id, 
+        CAST(IdSupervisor AS NVARCHAR)AS IdSupervisor, 
+        CAST(IdCajero AS NVARCHAR) AS IdCajero, 
+        CAST(Turno AS NVARCHAR)AS Turno, 
+        CAST(Estado AS NVARCHAR) AS Estado,
+        CAST(Via as NVARCHAR) AS Via
         FROM turnocajero
+        Where Id=@Id;
     `;
 
     try {
-        const result = await executeQuery(query);
+        const result = await executeQuery(query, [
+            { name: 'Id', type: sql.Int, value: id }
+                ]);
         return result || null; // Retorna el ID insertado o null si falla
     } catch (error) {
         console.error('❌ ERROR al obtener la bóveda:', error);
@@ -92,7 +115,7 @@ Turno.getAll = async () => {
 Turno.findTurnoById =async (id_cajero) => {
     const query = `
         SELECT * FROM turnocajero
-        WHERE IdCajero = @IdCajero AND Estado = 2;
+        WHERE IdCajero = @IdCajero AND (Estado = 2 or Estado=1);
     `;
     try {
         const result = await executeQuery(query, [

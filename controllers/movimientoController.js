@@ -504,6 +504,7 @@ module.exports = {
             const now = new Date();
             const offset = now.getTimezoneOffset() * 60000; // Convertir el offset a milisegundos
             const localTime = new Date(now.getTime() - offset);
+            const fecha_fin = localTime;
 
             // Establecer fecha_inicio según la hora actual
             const currentHour = localTime.getUTCHours();
@@ -514,11 +515,10 @@ module.exports = {
             } else if (currentHour >= 9 && currentHour < 17) {
                 fecha_inicio.setUTCHours(9, 0, 0, 0); // 08:00 local
             } else {
-                fecha_inicio.setUTCHours(17, 0, 0, 0); // 16:00 local
+                fecha_inicio.setUTCHours(18, 0, 0, 0); // 16:00 local
             }
 
             // Fecha fin es la hora actual en la zona horaria local
-            const fecha_fin = localTime;
 
 
             const movimientos = await Movimientos.getLiquidacionesByDate(id_peaje,fecha_inicio,fecha_fin);
@@ -586,32 +586,34 @@ module.exports = {
         try {
 
             const id_peaje = req.body.id_peaje;
+
+            // Obtener la fecha y hora actual en la zona horaria local
             const now = new Date();
             const offset = now.getTimezoneOffset() * 60000; // Convertir el offset a milisegundos
             const localTime = new Date(now.getTime() - offset);
 
             // Establecer fecha_inicio según la hora actual
-            const currentHour = localTime.getUTCHours();
+            let currentHour = localTime.getUTCHours();
             let fecha_inicio = new Date(localTime);
 
         // Validar si la hora actual es menor a las 08:40
         if (currentHour < 9) {
-            // Si es antes de las 08:40, fecha_inicio es el día anterior a las 00:01
-            const yesterday = localTime;
-            yesterday.setDate(yesterday.getDate() - 1);
-            yesterday.setUTCHours(0, 0, 0, 0);
+
+            const yesterday = new Date(now);
+            yesterday.setDate(yesterday.getDate() - 1); 
+            yesterday.setUTCHours(8, 0, 0, 0);
             fecha_inicio = yesterday;
         } else {
             // Si es después de las 08:40, fecha_inicio es el mismo día a las 08:00
             const todayAt8AM = new Date(now);
-            todayAt8AM.setUTCHours(8, 0, 0, 0);
+            todayAt8AM.setHours(3, 0, 0, 0);
             fecha_inicio = todayAt8AM;
         }
 
         const fecha_fin = localTime; // Fecha fin es la hora actual en local
 
        
-
+        console.log("Fecha inicio FORTIUS:",fecha_inicio,"Fecha fin: ",fecha_fin);
 
             const movimientos = await  Movimientos.getFortiusByDate(id_peaje,fecha_inicio,fecha_fin);
     

@@ -22,6 +22,8 @@ const estadoRoutes = require('./routes/estadoRoutes');
 const turnoRoutes = require('./routes/turnoRoutes');
 const movimientoRoutes = require('./routes/movimientoRoutes');
 const bovedaRoutes = require('./routes/bovedaRoutes');
+const archivosRoutes = require('./routes/archivosRoutes');
+
 
 
 
@@ -62,6 +64,8 @@ estadoRoutes(app);
 turnoRoutes(app);
 movimientoRoutes(app);
 bovedaRoutes(app);
+archivosRoutes(app);
+
 
 
 

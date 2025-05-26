@@ -586,6 +586,15 @@ Movimientos.getLiquidacionesByDate = async (id_peaje,fecha_inicio,fecha_fin) => 
             CAST(m.IdTipoMovimiento AS NVARCHAR) AS IdTipoMovimiento,
             CAST(m.Fecha AS NVARCHAR) AS Fecha,
             CAST(m.Via AS NVARCHAR) AS Via,
+            CAST(m.Entrega_1c AS NVARCHAR) AS Entrega_1c,
+            CAST(m.Entrega_5c AS NVARCHAR) AS Entrega_5c,
+            CAST(m.Entrega_10c AS NVARCHAR) AS Entrega_10c,
+            CAST(m.Entrega_25c AS NVARCHAR) AS Entrega_25c,
+            CAST(m.Entrega_50c AS NVARCHAR) AS Entrega_50c,
+            CAST(m.Entrega_1d AS NVARCHAR) AS Entrega_1d,
+            CAST(m.Entrega_5d AS NVARCHAR) AS Entrega_5d,
+            CAST(m.Entrega_10d AS NVARCHAR) AS Entrega_10d,
+
             CAST(m.Recibe_1c AS NVARCHAR) AS Recibe_1c,
             CAST(m.Recibe_5c AS NVARCHAR) AS Recibe_5c,
             CAST(m.Recibe_10c AS NVARCHAR) AS Recibe_10c,
@@ -645,7 +654,17 @@ Movimientos.getFortiusByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
             CAST(m.Entrega_1d AS NVARCHAR) AS Entrega_1d,
             CAST(m.Entrega_5d AS NVARCHAR) AS Entrega_5d,
             CAST(m.Entrega_10d AS NVARCHAR) AS Entrega_10d,
-            CAST(m.Entrega_20d AS NVARCHAR) AS Entrega_20d
+            CAST(m.Entrega_20d AS NVARCHAR) AS Entrega_20d,
+
+            CAST(m.Recibe_1c AS NVARCHAR) AS Recibe_1c,
+            CAST(m.Recibe_5c AS NVARCHAR) AS Recibe_5c,
+            CAST(m.Recibe_10c AS NVARCHAR) AS Recibe_10c,
+            CAST(m.Recibe_25c AS NVARCHAR) AS Recibe_25c,
+            CAST(m.Recibe_50c AS NVARCHAR) AS Recibe_50c,
+            CAST(m.Recibe_1d AS NVARCHAR) AS Recibe_1d,
+            CAST(m.Recibe_5d AS NVARCHAR) AS Recibe_5d,
+            CAST(m.Recibe_10d AS NVARCHAR) AS Recibe_10d,
+            CAST(m.Recibe_20d AS NVARCHAR) AS Recibe_20d
   FROM
             movimientos AS m
             inner JOIN 
@@ -720,12 +739,16 @@ Movimientos.updateEstadoMovimiento = async (movimiento)=> {
     UPDATE
         movimientos
     SET
-        Estado=@Estado
+        Estado=@Estado,
+        IdSupervisor=@IdSupervisor
+
+
     WHERE
         Id = @Id
 
     `;
     const params = [
+        { name: 'IdSupervisor', type: sql.Int, value: movimiento.IdSupervisor },
         { name: 'Estado', type: sql.Int, value: movimiento.Estado },
         { name: 'Id', type: sql.Int, value: movimiento.Id  }
     ];

@@ -114,6 +114,27 @@ module.exports = {
         }       
     },
 
+    async findByTurno (req, res) {
+        
+        try {
+
+            const id_turno=req.body.id_turno;
+
+            const usuarios = await Usuarios.findByTurno(id_turno);
+    
+            return res.status(200).json(usuarios);
+    
+        } catch (error) {
+            console.error("❌ ERROR en getAllUsuarios:", error);
+            return res.status(500).json({
+                success: false,
+                message: 'Error interno del servidor al obtener usuarios.',
+                error: error.message
+            });
+        }       
+    },
+
+
 
     async login(req, res) {
         try {
@@ -166,7 +187,7 @@ module.exports = {
             return res.status(201).json({
                 success: true,
                 message: "El usuario fue autenticado",
-                data: data
+                data:data,
             });
     
         } catch (error) {
@@ -293,6 +314,138 @@ module.exports = {
     
             // 🔹 Actualizamos el usuario
             await Usuario.update(usuario);
+    
+            // 🔹 Obtenemos el usuario actualizado
+            const myData = await Usuario.findById(usuario.Id);
+    
+            if (!myData) {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Usuario no encontrado después de la actualización',
+                });
+            }
+    
+            // 🔹 Actualizamos Rol y Peaje en paralelo para optimizar
+            await Promise.all([
+                Rol.update(usuario.Id, usuario.IdRol),
+                Peaje.update(usuario.Id, usuario.IdPeaje),
+            ]);
+    
+            return res.status(200).json({
+                success: true,
+                message: 'El usuario se actualizó correctamente',
+                data: myData,
+            });
+    
+        } catch (err) {
+            console.error('❌ ERROR en updateWithImage:', err);
+            return res.status(500).json({
+                success: false,
+                message: 'Error en la actualización del usuario',
+                error: err.message,
+            });
+        }
+
+    },
+
+    async updateWithSignature(req,res) {
+
+        try {
+            const usuario = JSON.parse(req.body.usuario); // Captura los datos del cliente
+            const files = req.files;
+    
+            console.log('Archivos recibidos:', files[0]);
+    
+            // 🔹 Si hay imagen, la subimos
+            if (files.length > 0) {
+                const path = `firma_${Date.now()}`;
+                const url = await storage(files[0], path);
+    
+                if (!url) {
+                    return res.status(500).json({
+                        success: false,
+                        message: 'Error al subir la imagen',
+                    });
+                }
+    
+                usuario.Firma = url;
+            }
+    
+            // 🔹 Actualizamos el usuario
+            await Usuario.updateWithSignature(usuario);
+    
+            // 🔹 Obtenemos el usuario actualizado
+            const myData = await Usuario.findById(usuario.Id);
+    
+            if (!myData) {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Usuario no encontrado después de la actualización',
+                });
+            }
+    
+            // 🔹 Actualizamos Rol y Peaje en paralelo para optimizar
+            await Promise.all([
+                Rol.update(usuario.Id, usuario.IdRol),
+                Peaje.update(usuario.Id, usuario.IdPeaje),
+            ]);
+    
+            return res.status(200).json({
+                success: true,
+                message: 'El usuario se actualizó correctamente',
+                data: myData,
+            });
+    
+        } catch (err) {
+            console.error('❌ ERROR en updateWithImage:', err);
+            return res.status(500).json({
+                success: false,
+                message: 'Error en la actualización del usuario',
+                error: err.message,
+            });
+        }
+
+    },
+
+    async updateWithSignatureAndImage(req,res) {
+
+        try {
+            const usuario = JSON.parse(req.body.usuario); // Captura los datos del cliente
+            const files = req.files;
+    
+    
+                // Procesar firma
+            if (files.signature && files.signature.length > 0) {
+                const pathSignature = `firma_${Date.now()}`;
+                const urlSignature = await storage(files.signature[0], pathSignature);
+
+                if (urlSignature) {
+                    usuario.Firma = urlSignature;
+                } else {
+                    return res.status(501).json({
+                        success: false,
+                        message: 'Hubo un error al guardar la firma'
+                    });
+                }
+            }
+
+            // Procesar imagen
+            if (files.image && files.image.length > 0) {
+                const pathImage = `imagen_${Date.now()}`;
+                const urlImage = await storage(files.image[0], pathImage);
+
+                if (urlImage) {
+                    usuario.Imagen = urlImage;
+                } else {
+                    return res.status(501).json({
+                        success: false,
+                        message: 'Hubo un error al guardar la imagen'
+                    });
+                }
+            }
+    
+            // 🔹 Actualizamos el usuario
+            await Usuario.updateWithSignatureAndImage(usuario);
     
             // 🔹 Obtenemos el usuario actualizado
             const myData = await Usuario.findById(usuario.Id);
