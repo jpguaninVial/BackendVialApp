@@ -20,7 +20,7 @@ const config2 = {
     instanceName: instanceName, // Nombre de la instancia
   },
   pool: {
-    max: 13, // Aumentar si es necesario
+    max: 8, // Aumentar si es necesario
     min: 2,
     idleTimeoutMillis: 30000
     }

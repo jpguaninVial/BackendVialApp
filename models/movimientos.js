@@ -1,11 +1,10 @@
-const db=require('../config/config');
-const Movimientos={};
-const { executeQuery}  = require('./executeQuery.js');
-const sql = require('mssql');
-
+const db = require("../config/config");
+const Movimientos = {};
+const { executeQuery } = require("./executeQuery.js");
+const sql = require("mssql");
 
 Movimientos.create = async (movimientos) => {
-    const query = `
+  const query = `
         DECLARE @InsertedMovimientos TABLE (Id INT);
 
         INSERT INTO movimientos (
@@ -24,50 +23,57 @@ Movimientos.create = async (movimientos) => {
         SELECT Id FROM @InsertedMovimientos;
     `;
 
-    const params = [
-        { name: 'Turno', type: sql.Int, value: movimientos.Turno },
-        { name: 'IdTurno', type: sql.Int, value: movimientos.IdTurno },
-        { name: 'IdSupervisor', type: sql.Int, value: movimientos.IdSupervisor },
-        { name: 'IdCajero', type: sql.Int, value: movimientos.IdCajero },
-        { name: 'IdTipoMovimiento', type: sql.Int, value: movimientos.IdTipoMovimiento },
-        { name: 'IdPeaje', type: sql.Int, value: movimientos.IdPeaje },
-        { name: 'Via', type: sql.NVarChar, value: movimientos.Via },
-        { name: 'ParteTrabajo', type: sql.NVarChar, value: movimientos.ParteTrabajo },
-        { name: 'Recibe_1c', type: sql.Int, value: movimientos.Recibe_1c },
-        { name: 'Recibe_5c', type: sql.Int, value: movimientos.Recibe_5c },
-        { name: 'Recibe_10c', type: sql.Int, value: movimientos.Recibe_10c },
-        { name: 'Recibe_25c', type: sql.Int, value: movimientos.Recibe_25c },
-        { name: 'Recibe_50c', type: sql.Int, value: movimientos.Recibe_50c },
-        { name: 'Recibe_1d', type: sql.Int, value: movimientos.Recibe_1d },
-        { name: 'Recibe_1db', type: sql.Int, value: movimientos.Recibe_1db },
-        { name: 'Recibe_2d', type: sql.Int, value: movimientos.Recibe_2d },
-        { name: 'Recibe_5d', type: sql.Int, value: movimientos.Recibe_5d },
-        { name: 'Recibe_10d', type: sql.Int, value: movimientos.Recibe_10d },
-        { name: 'Recibe_20d', type: sql.Int, value: movimientos.Recibe_20d },
-        { name: 'Entrega_1c', type: sql.Int, value: movimientos.Entrega_1c },
-        { name: 'Entrega_5c', type: sql.Int, value: movimientos.Entrega_5c },
-        { name: 'Entrega_10c', type: sql.Int, value: movimientos.Entrega_10c },
-        { name: 'Entrega_25c', type: sql.Int, value: movimientos.Entrega_25c },
-        { name: 'Entrega_50c', type: sql.Int, value: movimientos.Entrega_50c },
-        { name: 'Entrega_1d', type: sql.Int, value: movimientos.Entrega_1d },
-        { name: 'Entrega_1db', type: sql.Int, value: movimientos.Entrega_1db },
-        { name: 'Entrega_5d', type: sql.Int, value: movimientos.Entrega_5d },
-        { name: 'Entrega_10d', type: sql.Int, value: movimientos.Entrega_10d },
-        { name: 'Entrega_20d', type: sql.Int, value: movimientos.Entrega_20d }
-    ];
+  const params = [
+    { name: "Turno", type: sql.Int, value: movimientos.Turno },
+    { name: "IdTurno", type: sql.Int, value: movimientos.IdTurno },
+    { name: "IdSupervisor", type: sql.Int, value: movimientos.IdSupervisor },
+    { name: "IdCajero", type: sql.Int, value: movimientos.IdCajero },
+    {
+      name: "IdTipoMovimiento",
+      type: sql.Int,
+      value: movimientos.IdTipoMovimiento,
+    },
+    { name: "IdPeaje", type: sql.Int, value: movimientos.IdPeaje },
+    { name: "Via", type: sql.NVarChar, value: movimientos.Via },
+    {
+      name: "ParteTrabajo",
+      type: sql.NVarChar,
+      value: movimientos.ParteTrabajo,
+    },
+    { name: "Recibe_1c", type: sql.Int, value: movimientos.Recibe_1c },
+    { name: "Recibe_5c", type: sql.Int, value: movimientos.Recibe_5c },
+    { name: "Recibe_10c", type: sql.Int, value: movimientos.Recibe_10c },
+    { name: "Recibe_25c", type: sql.Int, value: movimientos.Recibe_25c },
+    { name: "Recibe_50c", type: sql.Int, value: movimientos.Recibe_50c },
+    { name: "Recibe_1d", type: sql.Int, value: movimientos.Recibe_1d },
+    { name: "Recibe_1db", type: sql.Int, value: movimientos.Recibe_1db },
+    { name: "Recibe_2d", type: sql.Int, value: movimientos.Recibe_2d },
+    { name: "Recibe_5d", type: sql.Int, value: movimientos.Recibe_5d },
+    { name: "Recibe_10d", type: sql.Int, value: movimientos.Recibe_10d },
+    { name: "Recibe_20d", type: sql.Int, value: movimientos.Recibe_20d },
+    { name: "Entrega_1c", type: sql.Int, value: movimientos.Entrega_1c },
+    { name: "Entrega_5c", type: sql.Int, value: movimientos.Entrega_5c },
+    { name: "Entrega_10c", type: sql.Int, value: movimientos.Entrega_10c },
+    { name: "Entrega_25c", type: sql.Int, value: movimientos.Entrega_25c },
+    { name: "Entrega_50c", type: sql.Int, value: movimientos.Entrega_50c },
+    { name: "Entrega_1d", type: sql.Int, value: movimientos.Entrega_1d },
+    { name: "Entrega_1db", type: sql.Int, value: movimientos.Entrega_1db },
+    { name: "Entrega_5d", type: sql.Int, value: movimientos.Entrega_5d },
+    { name: "Entrega_10d", type: sql.Int, value: movimientos.Entrega_10d },
+    { name: "Entrega_20d", type: sql.Int, value: movimientos.Entrega_20d },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en createMovimiento:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en createMovimiento:", error);
+    throw error;
+  }
 };
 
 Movimientos.getApertura = async (id_turno) => {
-
-    const query=`
+  const query = `
     
             SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -101,24 +107,20 @@ Movimientos.getApertura = async (id_turno) => {
           
     
     `;
-   
-    const params = [
-        { name: 'IdTurno', type: sql.Int, value: id_turno }
-    ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
+  const params = [{ name: "IdTurno", type: sql.Int, value: id_turno }];
 
-}
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-Movimientos.getFaltante =  async (id_turno) => {
-
-    const query=`
+Movimientos.getFaltante = async (id_turno) => {
+  const query = `
     
             SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -131,24 +133,19 @@ Movimientos.getFaltante =  async (id_turno) => {
           
     
     `;
-    const params = [
-        { name: 'IdTurno', type: sql.Int, value: id_turno }
-    ];
+  const params = [{ name: "IdTurno", type: sql.Int, value: id_turno }];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-}
-
-
-Movimientos.updateApertura = async (movimiento)=> {
-
-    const query=`
+Movimientos.updateApertura = async (movimiento) => {
+  const query = `
     
     UPDATE
         movimientos
@@ -179,43 +176,41 @@ Movimientos.updateApertura = async (movimiento)=> {
         Id = @Id
 
     `;
-    const params = [
-        { name: 'Recibe_20d', type: sql.Int, value: movimiento.Recibe_20d },
-        { name: 'Recibe_10d', type: sql.Int, value: movimiento.Recibe_10d },
-        { name: 'Recibe_5d', type: sql.Int, value: movimiento.Recibe_5d },
-        { name: 'Recibe_1d', type: sql.Int, value: movimiento.Recibe_1d },
-        { name: 'Recibe_50c', type: sql.Int, value: movimiento.Recibe_50c },
-        { name: 'Recibe_25c', type: sql.Int, value: movimiento.Recibe_25c },
-        { name: 'Recibe_10c', type: sql.Int, value: movimiento.Recibe_10c },
-        { name: 'Recibe_5c', type: sql.Int, value: movimiento.Recibe_5c },
-        { name: 'Recibe_1c', type: sql.Int, value: movimiento.Recibe_1c },
+  const params = [
+    { name: "Recibe_20d", type: sql.Int, value: movimiento.Recibe_20d },
+    { name: "Recibe_10d", type: sql.Int, value: movimiento.Recibe_10d },
+    { name: "Recibe_5d", type: sql.Int, value: movimiento.Recibe_5d },
+    { name: "Recibe_1d", type: sql.Int, value: movimiento.Recibe_1d },
+    { name: "Recibe_50c", type: sql.Int, value: movimiento.Recibe_50c },
+    { name: "Recibe_25c", type: sql.Int, value: movimiento.Recibe_25c },
+    { name: "Recibe_10c", type: sql.Int, value: movimiento.Recibe_10c },
+    { name: "Recibe_5c", type: sql.Int, value: movimiento.Recibe_5c },
+    { name: "Recibe_1c", type: sql.Int, value: movimiento.Recibe_1c },
 
-        { name: 'Entrega_20d', type: sql.Int, value: movimiento.Entrega_20d },
-        { name: 'Entrega_10d', type: sql.Int, value: movimiento.Entrega_10d },
-        { name: 'Entrega_5d', type: sql.Int, value: movimiento.Entrega_5d },
-        { name: 'Entrega_1d', type: sql.Int, value: movimiento.Entrega_1d },
-        { name: 'Entrega_50c', type: sql.Int, value: movimiento.Entrega_50c },
-        { name: 'Entrega_25c', type: sql.Int, value: movimiento.Entrega_25c },
-        { name: 'Entrega_10c', type: sql.Int, value: movimiento.Entrega_10c },
-        { name: 'Entrega_5c', type: sql.Int, value: movimiento.Entrega_5c },
-        { name: 'Entrega_1c', type: sql.Int, value: movimiento.Entrega_1c },
+    { name: "Entrega_20d", type: sql.Int, value: movimiento.Entrega_20d },
+    { name: "Entrega_10d", type: sql.Int, value: movimiento.Entrega_10d },
+    { name: "Entrega_5d", type: sql.Int, value: movimiento.Entrega_5d },
+    { name: "Entrega_1d", type: sql.Int, value: movimiento.Entrega_1d },
+    { name: "Entrega_50c", type: sql.Int, value: movimiento.Entrega_50c },
+    { name: "Entrega_25c", type: sql.Int, value: movimiento.Entrega_25c },
+    { name: "Entrega_10c", type: sql.Int, value: movimiento.Entrega_10c },
+    { name: "Entrega_5c", type: sql.Int, value: movimiento.Entrega_5c },
+    { name: "Entrega_1c", type: sql.Int, value: movimiento.Entrega_1c },
 
-        { name: 'Id', type: sql.Int, value: movimiento.Id }
-    ];
+    { name: "Id", type: sql.Int, value: movimiento.Id },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
-
-}
-
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
 Movimientos.getTipoMovimiento = async () => {
-    const query = `
+  const query = `
         SELECT 
             CAST(Id AS NVARCHAR) AS IdTipoMovimiento, 
             Nombre AS NombreMovimiento
@@ -223,18 +218,17 @@ Movimientos.getTipoMovimiento = async () => {
             tipomovimiento
    
     `;
-    try {
-        const result = await executeQuery(query);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
-}
+  try {
+    const result = await executeQuery(query);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-Movimientos.findByTipoMovimiento = async (id_tipomovimiento,id_peaje) => {
-
-    const query=`
+Movimientos.findByTipoMovimiento = async (id_tipomovimiento, id_peaje) => {
+  const query = `
     
         SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -283,24 +277,27 @@ Movimientos.findByTipoMovimiento = async (id_tipomovimiento,id_peaje) => {
           
     
     `;
-    const params = [
-        { name: 'IdTipoMovimiento', type: sql.Int, value: id_tipomovimiento },
-        { name: 'IdPeaje', type: sql.Int, value: id_peaje }
-    ];
+  const params = [
+    { name: "IdTipoMovimiento", type: sql.Int, value: id_tipomovimiento },
+    { name: "IdPeaje", type: sql.Int, value: id_peaje },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getAperturac:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getAperturac:", error);
+    throw error;
+  }
+};
 
-}
-
-Movimientos.findByDateTipoMovimiento = async (fecha_inicio,fecha_fin,id_tipomovimiento,id_peaje) => {
-
-    const query=`
+Movimientos.findByDateTipoMovimiento = async (
+  fecha_inicio,
+  fecha_fin,
+  id_tipomovimiento,
+  id_peaje
+) => {
+  const query = `
     
         SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -350,26 +347,24 @@ Movimientos.findByDateTipoMovimiento = async (fecha_inicio,fecha_fin,id_tipomovi
           
     
     `;
-    const params = [
-        { name: 'IdTipoMovimiento', type: sql.Int, value: id_tipomovimiento },
-        { name: 'IdPeaje', type: sql.Int, value: id_peaje },
-        { name: 'fecha_inicio', type: sql.DateTime, value: fecha_inicio },
-        { name: 'fecha_fin', type: sql.DateTime, value: fecha_fin }
-    ];
+  const params = [
+    { name: "IdTipoMovimiento", type: sql.Int, value: id_tipomovimiento },
+    { name: "IdPeaje", type: sql.Int, value: id_peaje },
+    { name: "fecha_inicio", type: sql.DateTime, value: fecha_inicio },
+    { name: "fecha_fin", type: sql.DateTime, value: fecha_fin },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getAperturas:', error);
-        throw error;
-    }
-}
-
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getAperturas:", error);
+    throw error;
+  }
+};
 
 Movimientos.findByTurno = async (id_turno) => {
-
-    const query=`
+  const query = `
     
         SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -428,23 +423,19 @@ Movimientos.findByTurno = async (id_turno) => {
           
     
     `;
-    const params = [
-        { name: 'IdTurno', type: sql.Int, value: id_turno }
-    ];
+  const params = [{ name: "IdTurno", type: sql.Int, value: id_turno }];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
-
-}
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
 Movimientos.getRetirosParciales = async (id_turno) => {
-
-    const query=`
+  const query = `
     
             SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -464,23 +455,23 @@ Movimientos.getRetirosParciales = async (id_turno) => {
           
     
     `;
-    const params = [
-        { name: 'IdTurno', type: sql.Int, value: id_turno }
-    ];
+  const params = [{ name: "IdTurno", type: sql.Int, value: id_turno }];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-}
-
-Movimientos.getRetirosParcialesByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
-
-    const query=`
+Movimientos.getRetirosParcialesByDate = async (
+  id_peaje,
+  fecha_inicio,
+  fecha_fin
+) => {
+  const query = `
     
             SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -501,25 +492,23 @@ Movimientos.getRetirosParcialesByDate = async (id_peaje,fecha_inicio,fecha_fin) 
           
     
     `;
-    const params = [
-        { name: 'IdPeaje', type: sql.Int, value: id_peaje },
-        { name: 'fecha_inicio', type: sql.DateTime, value: fecha_inicio },
-        { name: 'fecha_fin', type: sql.DateTime, value: fecha_fin }
-    ];
+  const params = [
+    { name: "IdPeaje", type: sql.Int, value: id_peaje },
+    { name: "fecha_inicio", type: sql.DateTime, value: fecha_inicio },
+    { name: "fecha_fin", type: sql.DateTime, value: fecha_fin },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-}
-
-Movimientos.getAperturasByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
-
-    const query=`
+Movimientos.getAperturasByDate = async (id_peaje, fecha_inicio, fecha_fin) => {
+  const query = `
     
             SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -558,27 +547,27 @@ Movimientos.getAperturasByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
           
     
     `;
-    const params = [
-        { name: 'IdPeaje', type: sql.Int, value: id_peaje },
-        { name: 'fecha_inicio', type: sql.DateTime, value: fecha_inicio },
-        { name: 'fecha_fin', type: sql.DateTime, value: fecha_fin }
-    ];
+  const params = [
+    { name: "IdPeaje", type: sql.Int, value: id_peaje },
+    { name: "fecha_inicio", type: sql.DateTime, value: fecha_inicio },
+    { name: "fecha_fin", type: sql.DateTime, value: fecha_fin },
+  ];
 
-    try {
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
-
-}
-
-Movimientos.getLiquidacionesByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
-
-    const query=`
+Movimientos.getLiquidacionesByDate = async (
+  id_peaje,
+  fecha_inicio,
+  fecha_fin
+) => {
+  const query = `
     
         SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -618,25 +607,23 @@ Movimientos.getLiquidacionesByDate = async (id_peaje,fecha_inicio,fecha_fin) => 
           
     
     `;
-    const params = [
-        { name: 'IdPeaje', type: sql.Int, value: id_peaje },
-        { name: 'fecha_inicio', type: sql.DateTime, value: fecha_inicio },
-        { name: 'fecha_fin', type: sql.DateTime, value: fecha_fin }
-    ];
+  const params = [
+    { name: "IdPeaje", type: sql.Int, value: id_peaje },
+    { name: "fecha_inicio", type: sql.DateTime, value: fecha_inicio },
+    { name: "fecha_fin", type: sql.DateTime, value: fecha_fin },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-}
-
-Movimientos.getFortiusByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
-
-    const query=`
+Movimientos.getFortiusByDate = async (id_peaje, fecha_inicio, fecha_fin) => {
+  const query = `
     
             SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -675,28 +662,25 @@ Movimientos.getFortiusByDate = async (id_peaje,fecha_inicio,fecha_fin) => {
           
     
     `;
-    const params = [
-        { name: 'IdPeaje', type: sql.Int, value: id_peaje },
-        { name: 'fecha_inicio', type: sql.DateTime, value: fecha_inicio },
-        { name: 'fecha_fin', type: sql.DateTime, value: fecha_fin }
-    ];
+  const params = [
+    { name: "IdPeaje", type: sql.Int, value: id_peaje },
+    { name: "fecha_inicio", type: sql.DateTime, value: fecha_inicio },
+    { name: "fecha_fin", type: sql.DateTime, value: fecha_fin },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-}
+Movimientos.updateLiquidacion = async (movimiento) => {
+  console.log("📥 [UPDATE LIQUIDACION MODEL] movimiento:", movimiento);
 
-
-
-
-Movimientos.updateLiquidacion = async (movimiento)=> {
-
-    const query=`
+  const query = `
     
     UPDATE
         movimientos
@@ -712,29 +696,36 @@ Movimientos.updateLiquidacion = async (movimiento)=> {
         Id = @Id
 
     `;
-    const params = [
-        { name: 'IdSupervisor', type: sql.BigInt, value: movimiento.IdSupervisor },
-        { name: 'ParteTrabajo', type: sql.BigInt, value: movimiento.ParteTrabajo },
-        { name: 'Anulaciones', type: sql.Int, value: movimiento.Anulaciones  },
-        { name: 'ValorAnulaciones', type: sql.Float, value: movimiento.ValorAnulaciones  },
-        { name: 'Simulaciones', type: sql.Int, value: movimiento.Simulaciones  },
-        { name: 'ValorSimulaciones', type: sql.Float, value: movimiento.ValorSimulaciones  },
-        { name: 'Sobrante', type: sql.Float, value: movimiento.Sobrante  },
-        { name: 'Id', type: sql.Int, value: movimiento.Id  }
-    ];
+  const params = [
+    { name: "IdSupervisor", type: sql.BigInt, value: movimiento.IdSupervisor },
+    { name: "ParteTrabajo", type: sql.BigInt, value: movimiento.ParteTrabajo },
+    { name: "Anulaciones", type: sql.Int, value: movimiento.Anulaciones },
+    {
+      name: "ValorAnulaciones",
+      type: sql.Float,
+      value: movimiento.ValorAnulaciones,
+    },
+    { name: "Simulaciones", type: sql.Int, value: movimiento.Simulaciones },
+    {
+      name: "ValorSimulaciones",
+      type: sql.Float,
+      value: movimiento.ValorSimulaciones,
+    },
+    { name: "Sobrante", type: sql.Float, value: movimiento.Sobrante },
+    { name: "Id", type: sql.Int, value: movimiento.Id },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en updateLiquidacion:', error);
-        throw error;
-    }
-}
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en updateLiquidacion:", error);
+    throw error;
+  }
+};
 
-Movimientos.updateEstadoMovimiento = async (movimiento)=> {
-
-    const query=`
+Movimientos.updateEstadoMovimiento = async (movimiento) => {
+  const query = `
     
     UPDATE
         movimientos
@@ -747,24 +738,23 @@ Movimientos.updateEstadoMovimiento = async (movimiento)=> {
         Id = @Id
 
     `;
-    const params = [
-        { name: 'IdSupervisor', type: sql.Int, value: movimiento.IdSupervisor },
-        { name: 'Estado', type: sql.Int, value: movimiento.Estado },
-        { name: 'Id', type: sql.Int, value: movimiento.Id  }
-    ];
+  const params = [
+    { name: "IdSupervisor", type: sql.Int, value: movimiento.IdSupervisor },
+    { name: "Estado", type: sql.Int, value: movimiento.Estado },
+    { name: "Id", type: sql.Int, value: movimiento.Id },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en updateLiquidacion:', error);
-        throw error;
-    }
-}
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en updateLiquidacion:", error);
+    throw error;
+  }
+};
 
-Movimientos.updateLiquidacionTurno = async (movimiento)=> {
-
-    const query=`
+Movimientos.updateLiquidacionTurno = async (movimiento) => {
+  const query = `
     
     UPDATE
         movimientos
@@ -804,51 +794,61 @@ Movimientos.updateLiquidacionTurno = async (movimiento)=> {
         Id = @Id
 
     `;
-    const params = [
-        { name: 'IdSupervisor', type: sql.BigInt, value: movimiento.IdSupervisor },
-        { name: 'ParteTrabajo', type: sql.BigInt, value: movimiento.ParteTrabajo },
-        
+  const params = [
+    { name: "IdSupervisor", type: sql.BigInt, value: movimiento.IdSupervisor },
+    { name: "ParteTrabajo", type: sql.BigInt, value: movimiento.ParteTrabajo },
 
-        { name: 'Entrega_20d', type: sql.Int, value: movimiento.Entrega_20d },
-        { name: 'Entrega_10d', type: sql.Int, value: movimiento.Entrega_10d },
-        { name: 'Entrega_5d', type: sql.Int, value: movimiento.Entrega_5d },
-        { name: 'Entrega_1d', type: sql.Int, value: movimiento.Entrega_1d },
-        { name: 'Entrega_50c', type: sql.Int, value: movimiento.Entrega_50c },
-        { name: 'Entrega_25c', type: sql.Int, value: movimiento.Entrega_25c },
-        { name: 'Entrega_10c', type: sql.Int, value: movimiento.Entrega_10c },
-        { name: 'Entrega_5c', type: sql.Int, value: movimiento.Entrega_5c },
-        { name: 'Entrega_1c', type: sql.Int, value: movimiento.Entrega_1c },
+    { name: "Entrega_20d", type: sql.Int, value: movimiento.Entrega_20d },
+    { name: "Entrega_10d", type: sql.Int, value: movimiento.Entrega_10d },
+    { name: "Entrega_5d", type: sql.Int, value: movimiento.Entrega_5d },
+    { name: "Entrega_1d", type: sql.Int, value: movimiento.Entrega_1d },
+    { name: "Entrega_50c", type: sql.Int, value: movimiento.Entrega_50c },
+    { name: "Entrega_25c", type: sql.Int, value: movimiento.Entrega_25c },
+    { name: "Entrega_10c", type: sql.Int, value: movimiento.Entrega_10c },
+    { name: "Entrega_5c", type: sql.Int, value: movimiento.Entrega_5c },
+    { name: "Entrega_1c", type: sql.Int, value: movimiento.Entrega_1c },
 
-        { name: 'Recibe_20d', type: sql.Int, value: movimiento.Recibe_20d },
-        { name: 'Recibe_10d', type: sql.Int, value: movimiento.Recibe_10d },
-        { name: 'Recibe_5d', type: sql.Int, value: movimiento.Recibe_5d },
-        { name: 'Recibe_1d', type: sql.Int, value: movimiento.Recibe_1d },
-        { name: 'Recibe_50c', type: sql.Int, value: movimiento.Recibe_50c },
-        { name: 'Recibe_25c', type: sql.Int, value: movimiento.Recibe_25c },
-        { name: 'Recibe_10c', type: sql.Int, value: movimiento.Recibe_10c },
-        { name: 'Recibe_5c', type: sql.Int, value: movimiento.Recibe_5c },
-        { name: 'Recibe_1c', type: sql.Int, value: movimiento.Recibe_1c },
+    { name: "Recibe_20d", type: sql.Int, value: movimiento.Recibe_20d },
+    { name: "Recibe_10d", type: sql.Int, value: movimiento.Recibe_10d },
+    { name: "Recibe_5d", type: sql.Int, value: movimiento.Recibe_5d },
+    { name: "Recibe_1d", type: sql.Int, value: movimiento.Recibe_1d },
+    { name: "Recibe_50c", type: sql.Int, value: movimiento.Recibe_50c },
+    { name: "Recibe_25c", type: sql.Int, value: movimiento.Recibe_25c },
+    { name: "Recibe_10c", type: sql.Int, value: movimiento.Recibe_10c },
+    { name: "Recibe_5c", type: sql.Int, value: movimiento.Recibe_5c },
+    { name: "Recibe_1c", type: sql.Int, value: movimiento.Recibe_1c },
 
-        { name: 'Anulaciones', type: sql.Int, value: movimiento.Anulaciones  },
-        { name: 'ValorAnulaciones', type: sql.Float, value: movimiento.ValorAnulaciones  },
-        { name: 'Simulaciones', type: sql.Int, value: movimiento.Simulaciones  },
-        { name: 'ValorSimulaciones', type: sql.Float, value: movimiento.ValorSimulaciones  },
-        { name: 'Sobrante', type: sql.Float, value: movimiento.Sobrante  },
-        { name: 'Id', type: sql.Int, value: movimiento.Id  }
-    ];
+    { name: "Anulaciones", type: sql.Int, value: movimiento.Anulaciones },
+    {
+      name: "ValorAnulaciones",
+      type: sql.Float,
+      value: movimiento.ValorAnulaciones,
+    },
+    { name: "Simulaciones", type: sql.Int, value: movimiento.Simulaciones },
+    {
+      name: "ValorSimulaciones",
+      type: sql.Float,
+      value: movimiento.ValorSimulaciones,
+    },
+    { name: "Sobrante", type: sql.Float, value: movimiento.Sobrante },
+    { name: "Id", type: sql.Int, value: movimiento.Id },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
-}
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-Movimientos.getMovimientosReporteRetiros = async (id_peaje,fecha_inicio,fecha_fin) => {
-
-    const query=`
+Movimientos.getMovimientosReporteRetiros = async (
+  id_peaje,
+  fecha_inicio,
+  fecha_fin
+) => {
+  const query = `
     
             SELECT
             CAST(m.Id AS NVARCHAR) AS Id,
@@ -905,22 +905,19 @@ Movimientos.getMovimientosReporteRetiros = async (id_peaje,fecha_inicio,fecha_fi
           
     
     `;
-    const params = [
-        { name: 'IdPeaje', type: sql.Int, value: id_peaje },
-        { name: 'fecha_inicio', type: sql.DateTime, value: fecha_inicio },
-        { name: 'fecha_fin', type: sql.DateTime, value: fecha_fin }
-    ];
+  const params = [
+    { name: "IdPeaje", type: sql.Int, value: id_peaje },
+    { name: "fecha_inicio", type: sql.DateTime, value: fecha_inicio },
+    { name: "fecha_fin", type: sql.DateTime, value: fecha_fin },
+  ];
 
-    try {
-        const result = await executeQuery(query, params);
-        return result; // Devuelve el Id del nuevo movimiento
-    } catch (error) {
-        console.error('❌ ERROR en getApertura:', error);
-        throw error;
-    }
+  try {
+    const result = await executeQuery(query, params);
+    return result; // Devuelve el Id del nuevo movimiento
+  } catch (error) {
+    console.error("❌ ERROR en getApertura:", error);
+    throw error;
+  }
+};
 
-}
-
-
-
-module.exports=Movimientos;
+module.exports = Movimientos;

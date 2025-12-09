@@ -1,26 +1,20 @@
-const Estados = require('../models/estados');
+const Estados = require("../models/estados");
 
 module.exports = {
+  async getAll(req, res) {
+    console.log("📥 [GET ALL ESTADOS] req.body:", req.body);
 
-    async getAll (req, res) {
+    try {
+      const estado = await Estados.getAll();
+      console.log("📤 [GET ALL ESTADOS] response:", estado);
 
-    
-      try {
-        const estado = await Estados.getAll();
-
-      
-
-        return res.status(200).json(estado);
-
+      return res.status(200).json(estado);
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: 'Error interno del servidor al obtener turnos.',
-            error: error.message
-        });
+      return res.status(500).json({
+        success: false,
+        message: "Error interno del servidor al obtener turnos.",
+        error: error.message,
+      });
     }
-      
-    },
-
-
-}
+  },
+};

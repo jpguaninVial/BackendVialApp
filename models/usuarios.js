@@ -133,7 +133,7 @@ Usuarios.findByEstadoTurno = (id_estado,id_peaje) => {
             u.Nombre,
             u.Apellido,
             u.Telefono,
-            u.Imagen,
+            CAST(tc.Estado as NVARCHAR) as Estado,
             CAST(tc.Id as NVARCHAR) as IdTurno,
             CAST(tc.Turno as NVARCHAR) as Turno,
             CAST(tc.Via as NVARCHAR) as Via,
@@ -368,7 +368,7 @@ Usuarios.findByGrupo = async (id_grupo, id_peaje) => {
             INNER JOIN roles r ON ro.IdRol = r.Id
             INNER JOIN usuariopeaje pe ON pe.IdUsuario = u.Id 
             INNER JOIN peaje p ON pe.IdPeaje = p.Id
-            WHERE (r.Id = 3 OR r.Id = 4) AND u.Grupo = @Grupo AND p.Id = @IdPeaje;
+            WHERE (r.Id = 3 OR r.Id = 4) AND u.Grupo = @Grupo AND p.Id = @IdPeaje AND u.Estado = 1;
         `;
 
         try {
