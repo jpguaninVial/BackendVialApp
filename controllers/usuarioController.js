@@ -16,7 +16,7 @@ module.exports = {
     try {
       const usuarios = await Usuarios.getAll();
 
-      return res.status(200).json(peajes);
+      return res.status(200).json(usuarios);
     } catch (error) {
       console.error("❌ ERROR en getAllUsuarios:", error);
       return res.status(500).json({
@@ -589,83 +589,71 @@ module.exports = {
     console.log("📝 [CREATE WITH SIGNATURE AND IMAGE] req.body:", req.body);
     console.log("📝 [CREATE WITH SIGNATURE AND IMAGE] req.files:", req.files);
 
-    const usuario = JSON.parse(req.body.usuario); //capturo los datos del cliente
-    const files = req.files;
-    console.log("Archivos recibidos:", files);
+    try {
+      const usuario = JSON.parse(req.body.usuario); //capturo los datos del cliente
+      const files = req.files;
+      console.log("Archivos recibidos:", files);
 
-    if (!files || Object.keys(files).length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: "No se recibieron archivos",
-      });
-    }
-
-    // Procesar firma
-    if (files.signature && files.signature.length > 0) {
-      const pathSignature = `firma_${Date.now()}`;
-      const urlSignature = await storage(files.signature[0], pathSignature);
-
-      if (urlSignature) {
-        usuario.Firma = urlSignature;
-      } else {
-        return res.status(501).json({
+      if (!files || Object.keys(files).length === 0) {
+        return res.status(400).json({
           success: false,
-          message: "Hubo un error al guardar la firma",
-        });
-      }
-    }
-
-    // Procesar imagen
-    if (files.image && files.image.length > 0) {
-      const pathImage = `imagen_${Date.now()}`;
-      const urlImage = await storage(files.image[0], pathImage);
-
-      if (urlImage) {
-        usuario.Imagen = urlImage;
-      } else {
-        return res.status(501).json({
-          success: false,
-          message: "Hubo un error al guardar la imagen",
-        });
-      }
-    }
-
-    Usuario.create(usuario, (err, data) => {
-      if (err) {
-        return res.status(501).json({
-          success: false,
-          message: "hubo un error con el registro del usuario",
-          error: err,
+          message: "No se recibieron archivos",
         });
       }
 
+      // Procesar firma
+      if (files.signature && files.signature.length > 0) {
+        const pathSignature = `firma_${Date.now()}`;
+        const urlSignature = await storage(files.signature[0], pathSignature);
+
+        if (urlSignature) {
+          usuario.Firma = urlSignature;
+        } else {
+          return res.status(501).json({
+            success: false,
+            message: "Hubo un error al guardar la firma",
+          });
+        }
+      }
+
+      // Procesar imagen
+      if (files.image && files.image.length > 0) {
+        const pathImage = `imagen_${Date.now()}`;
+        const urlImage = await storage(files.image[0], pathImage);
+
+        if (urlImage) {
+          usuario.Imagen = urlImage;
+        } else {
+          return res.status(501).json({
+            success: false,
+            message: "Hubo un error al guardar la imagen",
+          });
+        }
+      }
+
+      // 1️⃣ Crear el usuario en la base de datos
+      const data = await Usuario.create(usuario);
       usuario.Id = `${data}`;
-      Rol.create(usuario.Id, usuario.IdRol, (err, data) => {
-        if (err) {
-          return res.status(501).json({
-            success: false,
-            message: "hubo un error con el registro del rol usuario",
-            error: err,
-          });
-        }
-      });
 
-      Peaje.create(usuario.Id, usuario.IdPeaje, (err, data) => {
-        if (err) {
-          return res.status(501).json({
-            success: false,
-            message: "hubo un error con el registro del rol usuario",
-            error: err,
-          });
-        }
+      // 2️⃣ Asignar el Rol y el Peaje en paralelo
+      await Promise.all([
+        Rol.create(usuario.Id, usuario.IdRol),
+        Peaje.create(usuario.Id, usuario.IdPeaje),
+      ]);
 
-        return res.status(201).json({
-          success: true,
-          message: "El registro se realizo correctamente",
-          error: usuario,
-        });
+      return res.status(201).json({
+        success: true,
+        message: "El registro se realizó correctamente",
+        data: usuario,
       });
-    });
+    } catch (error) {
+      console.error("❌ ERROR en createWithSignatureAndImage:", error);
+      return res.status(500).json({
+        success: false,
+        message: "Hubo un error con el registro del usuario",
+        error: error.message,
+      });
+    }
   },
 };
 

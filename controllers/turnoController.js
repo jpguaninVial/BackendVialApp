@@ -56,10 +56,10 @@ module.exports = {
 
       return res.status(200).json(turno);
     } catch (error) {
-      console.error("❌ ERROR en Turno.deletes:", error);
+      console.error("❌ ERROR en Turno.delete:", error);
       return res.status(500).json({
         success: false,
-        message: "Error interno del servidor al obtener turnos.",
+        message: "Error interno del servidor al eliminar el turno.",
         error: error.message,
       });
     }
@@ -74,10 +74,10 @@ module.exports = {
 
       return res.status(200).json(turno);
     } catch (error) {
-      console.error("❌ ERROR en Turno.deletes:", error);
+      console.error("❌ ERROR en Turno.enviarTurno:", error);
       return res.status(500).json({
         success: false,
-        message: "Error interno del servidor al obtener turnos.",
+        message: "Error interno del servidor al enviar el turno.",
         error: error.message,
       });
     }
@@ -93,10 +93,10 @@ module.exports = {
 
       return res.status(200).json(turno);
     } catch (error) {
-      console.error("❌ ERROR en Turno.deletes:", error);
+      console.error("❌ ERROR en Turno.enviarBoveda:", error);
       return res.status(500).json({
         success: false,
-        message: "Error interno del servidor al obtener turnos.",
+        message: "Error interno del servidor al enviar a bóveda.",
         error: error.message,
       });
     }
@@ -165,10 +165,10 @@ module.exports = {
       const turno = await Turno.getAll(id_turno);
       return res.status(200).json(turno);
     } catch (error) {
-      console.error("❌ ERROR en getAllUsuarios:", error);
+      console.error("❌ ERROR en Turno.getAll:", error);
       return res.status(500).json({
         success: false,
-        message: "Error interno del servidor al obtener usuarios.",
+        message: "Error interno del servidor al obtener turnos.",
         error: error.message,
       });
     }
@@ -185,10 +185,10 @@ module.exports = {
 
       return res.status(200).json(turno);
     } catch (error) {
-      console.error("❌ ERROR en Turno.deletes:", error);
+      console.error("❌ ERROR en Turno.updateVia:", error);
       return res.status(500).json({
         success: false,
-        message: "Error interno del servidor al obtener turnos.",
+        message: "Error interno del servidor al actualizar vía.",
         error: error.message,
       });
     }
@@ -203,10 +203,10 @@ module.exports = {
 
       return res.status(200).json(turno);
     } catch (error) {
-      console.error("❌ ERROR en Turno.deletes:", error);
+      console.error("❌ ERROR en Turno.updateEstado:", error);
       return res.status(500).json({
         success: false,
-        message: "Error interno del servidor al obtener turnos.",
+        message: "Error interno del servidor al actualizar estado del turno.",
         error: error.message,
       });
     }

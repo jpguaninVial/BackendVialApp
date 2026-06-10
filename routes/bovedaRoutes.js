@@ -30,4 +30,5 @@ module.exports = (app) => {
     passport.authenticate("jwt", { session: false }),
     bovedaController.modificarBoveda
   );
+
 };

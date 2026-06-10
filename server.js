@@ -13,6 +13,7 @@ const multer = require('multer');
 const { config } = require('dotenv');
 
 config();
+const { connectDB } = require('./config/config');
 var now = new Date();
 const IP_NODEJS = process.env.SERVIDOR_NODEJS;
 
@@ -80,10 +81,33 @@ archivosRoutes(app);
 
 
 // Haz esto disponible para emitir eventos desde otros archivos
-server.listen(port,IP_NODEJS|| 'localhost',function(){
+async function startServer() {
+    try {
+        console.log('🔌 Conectando a la base de datos...');
+        await connectDB();
+        
+        server.listen(port, IP_NODEJS || 'localhost', () => {
+            console.log('🚀 Servidor de asistencia vial INICIADO CORRECTAMENTE.');
+            console.log(`📡 Escuchando en: http://${IP_NODEJS || 'localhost'}:${port}`);
+            console.log(`📅 Hora de inicio: ${new Date().toLocaleString()}`);
+            console.log(`📂 Environment: ${process.env.NODE_ENV || 'development'}`);
+        });
+    } catch (error) {
+        console.error('❌ ERROR CRÍTICO AL INICIAR EL SERVIDOR:', error);
+        process.exit(1);
+    }
+}
 
-    console.log('Servidor de asistencia vial','Iniciada... ',);
-}); 
+server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+        console.error(`❌ ERROR: El puerto ${port} ya está siendo utilizado por otro proceso.`);
+    } else {
+        console.error('❌ ERROR en el servidor:', err);
+    }
+    process.exit(1);
+});
+
+startServer();
 
 app.get('/',(req,res)=>{
     res.send('Ruta raiz');

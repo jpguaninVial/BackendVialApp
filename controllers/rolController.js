@@ -8,10 +8,10 @@ module.exports = {
 
       return res.status(200).json(roles);
     } catch (error) {
-      console.error("❌ ERROR en getAllUsuarios:", error);
+      console.error("❌ ERROR en getAllRoles:", error);
       return res.status(500).json({
         success: false,
-        message: "Error interno del servidor al obtener usuarios.",
+        message: "Error interno del servidor al obtener roles.",
         error: error.message,
       });
     }
